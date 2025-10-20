@@ -3,5 +3,6 @@ __pycache__/
 *.pyo
 *.pyd
 PythonEnvs/cellpose3_spotiflow/
-QuPath-v0.6.0-Windows/**
+QuPath-v0.6.0-Windows/
 QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
+releases_zips/  
