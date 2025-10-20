@@ -144,7 +144,7 @@ These locations are pre-wired by the launcher using environment variables so QuP
   - Close and re-open QuPath after adding models
 
 - OMERO extension missing
-	- Install it via Extensions > Manage extensions (search “OMERO”) and restart QuPath
+  - Install it via Extensions > Manage extensions (search “OMERO”) and restart QuPath
 
 - Windows SmartScreen / antivirus warnings
   - Click “More info” > “Run anyway” if you trust QuPath; alternatively, unblock the downloaded zip before extracting (Right-click zip > Properties > Unblock)
