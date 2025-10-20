@@ -1,4 +1,4 @@
-Place here your stardist models (in pythorch format)
+Place here your stardist models (in pythorch format) 
 
 From https://github.com/qupath/models/tree/main/stardist
 - dsb2018_heavy_augment.pb   # for fluorescence images (one detection channel) finds nuclei
