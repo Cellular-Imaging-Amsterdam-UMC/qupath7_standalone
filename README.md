@@ -32,14 +32,16 @@ This repository contains a portable setup to run QuPath 0.6.0 with local StarDis
 
 ## Quick setup (5–10 minutes)
 
-1. Download QuPath 0.6.0 (Windows)
-   - Get the official zip from the QuPath GitHub releases: [QuPath-v0.6.0-Windows.zip](https://github.com/qupath/qupath/releases/download/v0.6.0/QuPath-v0.6.0-Windows.zip)
-   - Unzip it and place the resulting folder `QuPath-v0.6.0-Windows` directly inside this `QuPath-Course` folder, so you end up with:
-     `QuPath-Course/QuPath-v0.6.0-Windows/QuPath-0.6.0.exe`
+### Step 1 — Download QuPath 0.6.0 (Windows)
 
-2. Create the Python environment for Cellpose + Spotiflow
-   - Open “Anaconda Prompt” (or a cmd where conda is available)
-   - Replace <PATH_TO_COURSE> with the full path to this folder. Example: `C:\QuPath-Course`
+- Get the official zip from the QuPath GitHub releases: [QuPath-v0.6.0-Windows.zip](https://github.com/qupath/qupath/releases/download/v0.6.0/QuPath-v0.6.0-Windows.zip)
+- Unzip it and place the resulting folder `QuPath-v0.6.0-Windows` directly inside this `QuPath-Course` folder, so you end up with:
+  `QuPath-Course/QuPath-v0.6.0-Windows/QuPath-0.6.0.exe`
+
+### Step 2 — Create the Python environment for Cellpose + Spotiflow
+
+- Open “Anaconda Prompt” (or a cmd where conda is available)
+- Replace <PATH_TO_COURSE> with the full path to this folder. Example: `C:\QuPath-Course`
 
 ```cmd
 set QCOURSE=<PATH_TO_COURSE>
@@ -84,8 +86,9 @@ Notes for GPU
 - The exact wheel you install depends on your CUDA version; always use the PyTorch website to pick the correct command.
 - Keeping the same environment path means you do not need to change any QuPath preferences.
 
-3. Start QuPath from this folder
-   - Double-click `RunQuPath6.0.cmd` (or run it from cmd):
+### Step 3 — Start QuPath from this folder
+
+- Double-click `RunQuPath6.0.cmd` (or run it from cmd):
 
 ```cmd
 "RunQuPath6.0.cmd"
@@ -100,7 +103,7 @@ What the launcher does
 - Runs QuPath console once to import `QuPathPrefs/QuPathPlus.xml` via the bootstrap script
 - Starts the QuPath 0.6.0 GUI
 
-4. Add the OMERO extension (manually in QuPath)
+### Step 4 — Add the OMERO extension (manually in QuPath)
 
 - Open QuPath 0.6.0
 - Go to Extensions > Manage extensions
@@ -137,14 +140,14 @@ These locations are pre-wired by the launcher using environment variables so QuP
   - Use an Anaconda Prompt to run the conda commands; ensure they complete without errors
 
 - Models aren’t listed
-	- Check that `stardist_models/` and `cellpose_models/` exist and contain the expected model folders/files
-	- Close and re-open QuPath after adding models
+  - Check that `stardist_models/` and `cellpose_models/` exist and contain the expected model folders/files
+  - Close and re-open QuPath after adding models
 
 - OMERO extension missing
 	- Install it via Extensions > Manage extensions (search “OMERO”) and restart QuPath
 
 - Windows SmartScreen / antivirus warnings
-	- Click “More info” > “Run anyway” if you trust QuPath; alternatively, unblock the downloaded zip before extracting (Right-click zip > Properties > Unblock)
+  - Click “More info” > “Run anyway” if you trust QuPath; alternatively, unblock the downloaded zip before extracting (Right-click zip > Properties > Unblock)
 
 ## References
 
