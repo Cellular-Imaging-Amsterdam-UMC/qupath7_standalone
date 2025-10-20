@@ -1,0 +1,9 @@
+Place here your stardist models (in pythorch format)
+
+From https://github.com/qupath/models/tree/main/stardist
+- dsb2018_heavy_augment.pb   # for fluorescence images (one detection channel) finds nuclei
+- he_heavy_augment.pb        # for brightfield H&E (three detection channels, RGB) find nuclei
+
+Custom Trained models by us:
+- aggr.pb                    # for fluorescence images finds huntington aggregates
+- NucleiFoci.pb              # for fluorescence images finds dna repair foci

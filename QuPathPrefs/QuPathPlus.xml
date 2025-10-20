@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE preferences SYSTEM "http://java.sun.com/dtd/preferences.dtd">
+<preferences EXTERNAL_XML_VERSION="1.0">
+<root type="user">
+<map/>
+<node name="io.github.qupath">
+<map/>
+<node name="0.6">
+<map>
+<entry key="qupathStylesheet" value="Modena Dark"/>
+<entry key="showStartupMessage" value="false"/>
+<entry key="lastUpdateCheck" value="1757407280990"/>
+<entry key="defaultPathClasses" value="rO0ABXNyABNqYXZhLnV0aWwuQXJyYXlMaXN0eIHSHZnHYZ0DAAFJAARzaXpleHAAAAALdwQAAAALc3IAJHF1cGF0aC5saWIub2JqZWN0cy5jbGFzc2VzLlBhdGhDbGFzcwAAAAAAAAABAgADTAAIY29sb3JSR0J0ABNMamF2YS9sYW5nL0ludGVnZXI7TAAEbmFtZXQAEkxqYXZhL2xhbmcvU3RyaW5nO0wAC3BhcmVudENsYXNzdAAmTHF1cGF0aC9saWIvb2JqZWN0cy9jbGFzc2VzL1BhdGhDbGFzczt4cHBwcHNxAH4AAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHD//wAAdAAHTnVjbGV1c3BzcQB+AAJzcQB+AAj/AP8AdAAJQ3l0b3BsYXNtcHNxAH4AAnNxAH4ACP//AP90AAhHcmFudWxlc3BzcQB+AAJzcQB+AAj/tLS0dAAHSWdub3JlKnBzcQB+AAJzcQB+AAj/AP8AdAAGTm9ybWFscHNxAH4AAnNxAH4ACP//AAB0AAlBcG9wdG90aWNwc3EAfgACc3EAfgAI/8gAAHQABVR1bW9ycHNxAH4AAnNxAH4ACP/y8vJ0AARGb2NpcHNxAH4AAnNxAH4ACP8A/wB0AApGb3JlZ3JvdW5kcHNxAH4AAnNxAH4ACP+As7N0AApCYWNrZ3JvdW5kcHg="/>
+<entry key="keepDisplaySettings" value="false"/>
+<entry key="showLicenseMessage" value="false"/>
+<entry key="showExtensionManagerOnStartup" value="false"/>
+<entry key="omero_ext.servers-information" value="[{&quot;webServerUri&quot;:&quot;https://idr.openmicroscopy.org&quot;,&quot;credentials&quot;:{&quot;userType&quot;:&quot;PUBLIC_USER&quot;},&quot;webJpegQuality&quot;:0.9,&quot;icePort&quot;:0,&quot;iceNumberOfReaders&quot;:0,&quot;msPixelBufferPort&quot;:0}]"/>
+<entry key="overlayOptions_showPixelClassification" value="true"/>
+<entry key="overlayOptions_showConnections" value="false"/>
+<entry key="overlayOptions_showGrid" value="false"/>
+<entry key="ij.scripts.resolution.maxDim" value="1024"/>
+<entry key="showTMAOptions" value="false"/>
+<entry key="showExperimentalOptions" value="false"/>
+<entry key="brightnessContrastLogCounts" value="true"/>
+<entry key="bfUseAlwaysExtensions" value=".tiff"/>
+<entry key="projectImportPyramidalize" value="true"/>
+<entry key="autoUpdateCheck" value="NONE"/>
+<entry key="projectImportObjects" value="true"/>
+<entry key="cellposeSAMPythonPath" value=""/>
+<entry key="userPath" value="@@BASE@@\QuPathExtensions"/>
+<entry key="spotiflowPythonPath" value="@@BASE@@\PythonEnvs\cellpose3_spotiflow\python.exe"/>
+<entry key="scriptsPath" value="@@BASE@@\QuPathSharedScripts"/>
+<entry key="cellposePythonPath" value="@@BASE@@\PythonEnvs\cellpose3_spotiflow\python.exe"/>
+</map>
+</node>
+</node>
+</root>
+</preferences>

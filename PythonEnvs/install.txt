@@ -1,0 +1,8 @@
+# Create here a combined Cellpose3 and Spotiflow python environment
+# in subfolder cellpose3_spotiflow of the PythonEnvs subfolder of the QuPath-Course folder
+# replace [yourpath] with the base QuPath-Course folder
+
+conda create -p [yourpath]/PythonEnvs/cellpose3_spotiflow python=3.11
+conda activate [yourpath]/PythonEnvs/cellpose3_spotiflow
+pip install cellpose[gui]==3.1.1.2
+pip install spotiflow

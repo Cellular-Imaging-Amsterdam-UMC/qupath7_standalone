@@ -1,0 +1,32 @@
+@echo off
+setlocal EnableExtensions EnableDelayedExpansion
+
+REM --- Set base path to the folder where this .cmd lives ---
+set QUPATH_BASE=%~dp0
+REM Strip trailing backslash if present
+if "%QUPATH_BASE:~-1%"=="\" set "QUPATH_BASE=%QUPATH_BASE:~0,-1%"
+
+set STARDIST_LOCAL_MODELS_PATH=%QUPATH_BASE%\stardist_models
+set CELLPOSE_LOCAL_MODELS_PATH=%QUPATH_BASE%\cellpose_models
+set SPOTIFLOW_CACHE_DIR=%QUPATH_BASE%\spotiflow_cache
+
+REM --- Adjust if your QuPath folder lives elsewhere ---
+set "QUPATH_DIR=%QUPATH_BASE%\QuPath-v0.6.0-Windows"
+set "QUPATH_CONSOLE=%QUPATH_DIR%\QuPath-0.6.0 (console).exe"
+set "QUPATH_GUI=%QUPATH_DIR%\QuPath-0.6.0.exe"
+
+REM --- Paths to scripts ---
+set "BOOTSTRAP=%QUPATH_BASE%\QuPathPrefs\BootstrapAndImportPrefs.groovy"
+
+echo [INFO] Running first-run bootstrap...
+set QUPATH_BASE=%QUPATH_BASE%
+"%QUPATH_CONSOLE%" -q script "%BOOTSTRAP%"
+if errorlevel 1 (
+  echo [WARN] Bootstrap returned non-zero exit code. Continuing anyway...
+) else (
+  echo done
+)
+
+echo [INFO] Starting QuPath GUI...
+start "" "%QUPATH_GUI%" -q
+exit /b 0
