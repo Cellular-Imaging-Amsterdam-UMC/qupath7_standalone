@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
+
 REM --- Set base path to the folder where this .cmd lives ---
 set QUPATH_BASE=%~dp0
 REM Strip trailing backslash if present
