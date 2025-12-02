@@ -11,6 +11,13 @@ set STARDIST_LOCAL_MODELS_PATH=%QUPATH_BASE%\stardist_models
 set CELLPOSE_LOCAL_MODELS_PATH=%QUPATH_BASE%\cellpose_models
 set SPOTIFLOW_CACHE_DIR=%QUPATH_BASE%\spotiflow_cache
 
+set "PORTABLE_CLI_HELPER=%QUPATH_BASE%\EnsurePortableCLIs.cmd"
+if exist "%PORTABLE_CLI_HELPER%" (
+  call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\cellpose3_spotiflow"
+) else (
+  echo [WARN] Missing helper script "%PORTABLE_CLI_HELPER%"; skipping CLI wrapper check.
+)
+
 REM --- Adjust if your QuPath folder lives elsewhere ---
 set "QUPATH_DIR=%QUPATH_BASE%\QuPath-v0.6.0-Windows"
 set "QUPATH_CONSOLE=%QUPATH_DIR%\QuPath-0.6.0 (console).exe"
