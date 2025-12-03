@@ -49,7 +49,9 @@ double downscaleDefault         = 1.0       // >=1; larger = faster & coarser
 double thresholdDefault         = 0.50      // 0..1
 double cellexpansionDefault     = 0.0       // microns; 0 = off
 int    meanfiltersizeDefault    = 2         // pixels; 0 = off
+int    gaussianfiltersizeDefault = 0        // pixels; 0 = off
 boolean createAnnotationsDefault = false    // true = create annotations, false = detections
+boolean excludeOnBordersDefault = true     // true = remove detections touching image borders
 
 // ---------------------------
 // Resolve model path from environment
@@ -79,6 +81,15 @@ if (server == null)
 def cal = server.getPixelCalibration()
 if (cal == null)
     throw new IllegalStateException("No pixel calibration found for the current server.")
+
+// ---------------------------
+// Check for selected parent objects early
+// ---------------------------
+def pathObjects = getSelectedObjects()
+if (pathObjects == null || pathObjects.isEmpty()) {
+    Dialogs.showErrorMessage("StarDist", "Please select at least one parent object (e.g., ROI or annotation).")
+    return
+}
 
 /**
  * Gather channel names from current image; pick DAPI (if present) as default, otherwise first.
@@ -120,7 +131,9 @@ double downscale       = downscaleDefault
 double threshold       = thresholdDefault
 double cellexpansion   = cellexpansionDefault
 int    meanfiltersize  = meanfiltersizeDefault
+int    gaussianfiltersize = gaussianfiltersizeDefault
 boolean createAnnotations = createAnnotationsDefault
+boolean excludeOnBorders = excludeOnBordersDefault
 
 if (showSettingsDialog) {
     def (channelNames, defaultChannelName) = getChannelNamesAndDefault()
@@ -131,14 +144,18 @@ if (showSettingsDialog) {
         // bounded overloads require a unit string before bounds
         .addDoubleParameter("downscale", "Downscale (>0)", downscaleDefault, "", 1, 100.0,
             "Scale factor for detection resolution; larger = faster/coarser")
-        .addDoubleParameter("threshold", "Threshold [0..1]", thresholdDefault, "", 0.0, 1.0,
+        .addDoubleParameter("threshold", "Probability Threshold [0..1]", thresholdDefault, "", 0.0, 1.0,
             "Probability threshold for detections")
         .addDoubleParameter("cellexpansion", "Cell expansion", cellexpansionDefault, "µm", 0.0, 100.0,
             "0 = off; converted to px using image calibration")
         .addIntParameter("meanfiltersize", "Mean filter radius", meanfiltersizeDefault, "px", 0, 99,
             "0 = off")
+        .addIntParameter("gaussianfiltersize", "Gaussian filter radius", gaussianfiltersizeDefault, "px", 0, 99,
+            "0 = off")
         .addBooleanParameter("createAnnotations", "Create annotations (instead of detections)", createAnnotationsDefault,
             "If enabled, StarDist will create annotation objects")
+        .addBooleanParameter("excludeOnBorders", "Exclude detections on borders", excludeOnBordersDefault,
+            "If enabled, removes detections touching image borders")
 
     if (!Dialogs.showParameterDialog("StarDist parameters", params)) {
         println "StarDist: cancelled by user."
@@ -152,7 +169,9 @@ if (showSettingsDialog) {
     threshold          = params.getDoubleParameterValue("threshold")
     cellexpansion      = params.getDoubleParameterValue("cellexpansion")
     meanfiltersize     = params.getIntParameterValue("meanfiltersize")
+    gaussianfiltersize = params.getIntParameterValue("gaussianfiltersize")
     createAnnotations  = params.getBooleanParameterValue("createAnnotations")
+    excludeOnBorders   = params.getBooleanParameterValue("excludeOnBorders")
 }
 
 // ---------------------------
@@ -164,6 +183,8 @@ if (threshold < 0 || threshold > 1)
     throw new IllegalArgumentException("Parameter 'threshold' must be within [0..1] (current value: ${threshold}).")
 if (meanfiltersize < 0)
     throw new IllegalArgumentException("Parameter 'meanfiltersize' must be ≥ 0 (current value: ${meanfiltersize}).")
+if (gaussianfiltersize < 0)
+    throw new IllegalArgumentException("Parameter 'gaussianfiltersize' must be ≥ 0 (current value: ${gaussianfiltersize}).")
 if (cellexpansion < 0)
     throw new IllegalArgumentException("Parameter 'cellexpansion' must be ≥ 0 microns (current value: ${cellexpansion}).")
 
@@ -204,6 +225,10 @@ try {
     if (meanfiltersize > 0)
         builder.preprocess(ImageOps.Filters.mean(meanfiltersize))
 
+    // Add Gaussian filter option
+    if (gaussianfiltersize > 0)
+        builder.preprocess(ImageOps.Filters.gaussianBlur(gaussianfiltersize as double))
+
     if (createAnnotations)
         builder.createAnnotations()
 
@@ -211,15 +236,27 @@ try {
     def stardist = builder.build()
 
     def imageData = getCurrentImageData()
-    def pathObjects = getSelectedObjects()
-    if (pathObjects == null || pathObjects.isEmpty()) {
-        Dialogs.showErrorMessage("StarDist", "Please select at least one parent object (e.g., ROI or annotation).")
-        return
-    }
 
     println "Running StarDist detection (class: ${classLabel}, channel: ${channel})..."
     stardist.detectObjects(imageData, pathObjects)
     println "StarDist detection complete."
+
+    // Remove border detections if requested
+    if (excludeOnBorders) {
+        def allDetections = getDetectionObjects()
+        def toRemove = allDetections.findAll { detection ->
+            def roi = detection.getROI()
+            if (roi == null) return false
+            
+            def bounds = roi.getBoundsX() == 0 || 
+                        roi.getBoundsY() == 0 || 
+                        roi.getBoundsX() + roi.getBoundsWidth() >= server.getWidth() ||
+                        roi.getBoundsY() + roi.getBoundsHeight() >= server.getHeight()
+            return bounds
+        }
+        removeObjects(toRemove, true)
+        println "Removed ${toRemove.size()} border detections. ${allDetections.size() - toRemove.size()} detections remaining."
+    }
 
 } catch (Exception e) {
     Dialogs.showErrorMessage("StarDist", e.getMessage())
