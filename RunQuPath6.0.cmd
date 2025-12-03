@@ -11,7 +11,7 @@ set STARDIST_LOCAL_MODELS_PATH=%QUPATH_BASE%\stardist_models
 set CELLPOSE_LOCAL_MODELS_PATH=%QUPATH_BASE%\cellpose_models
 set SPOTIFLOW_CACHE_DIR=%QUPATH_BASE%\spotiflow_cache
 
-set "PORTABLE_CLI_HELPER=%QUPATH_BASE%\EnsurePortableCLIs.cmd"
+set "PORTABLE_CLI_HELPER=%QUPATH_BASE%\tools\EnsurePortableCLIs.cmd"
 if exist "%PORTABLE_CLI_HELPER%" (
   call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\cellpose3_spotiflow"
 ) else (
