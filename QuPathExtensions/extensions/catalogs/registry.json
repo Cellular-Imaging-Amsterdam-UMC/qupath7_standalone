@@ -1,0 +1,38 @@
+{
+  "catalogs": [
+    {
+      "name": "QuPath catalog",
+      "description": "Extensions maintained by the QuPath team",
+      "uri": "https://github.com/qupath/qupath-catalog",
+      "rawUri": "https://raw.githubusercontent.com/qupath/qupath-catalog/refs/heads/main/catalog.json",
+      "deletable": false,
+      "extensions": [
+        {
+          "name": "QuPath InstanSeg extension",
+          "installedVersion": "v0.1.6",
+          "optionalDependenciesInstalled": false
+        },
+        {
+          "name": "QuPath OMERO extension",
+          "installedVersion": "v0.2.4",
+          "optionalDependenciesInstalled": true
+        },
+        {
+          "name": "QuPath Snapshots extension",
+          "installedVersion": "v0.1.0",
+          "optionalDependenciesInstalled": false
+        },
+        {
+          "name": "QuPath StarDist extension",
+          "installedVersion": "v0.6.0",
+          "optionalDependenciesInstalled": false
+        },
+        {
+          "name": "QuPath Stitching extension",
+          "installedVersion": "v0.2.1",
+          "optionalDependenciesInstalled": false
+        }
+      ]
+    }
+  ]
+}
