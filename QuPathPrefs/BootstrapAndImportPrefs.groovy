@@ -19,7 +19,7 @@
  *    export QUPATH_BASE="$(cd "$(dirname "$0")" && pwd)"
  *    "$QUPATH_DIR/bin/QuPath" -q script "$QUPATH_BASE/QuPathPrefs/Bootstrap_CrossPlatform.groovy"
  *
- * Requires QuPath 0.6.x. 
+ * Requires QuPath 0.7.x. 
  *************************************************************/
 
 import qupath.lib.gui.prefs.PathPrefs

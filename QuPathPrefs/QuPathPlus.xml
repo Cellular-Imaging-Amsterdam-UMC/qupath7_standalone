@@ -5,7 +5,7 @@
 <map/>
 <node name="io.github.qupath">
 <map/>
-<node name="0.6">
+<node name="0.7">
 <map>
 <entry key="qupathStylesheet" value="Modena Dark"/>
 <entry key="showStartupMessage" value="false"/>
