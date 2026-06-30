@@ -27,7 +27,8 @@ This repository contains a portable setup to run QuPath 0.6.0 with local StarDis
 - `QuPathSharedScripts/` — shared scripts the launcher points QuPath to
 - `stardist_models/` — local StarDist models folder
 - `cellpose_models/` — local Cellpose models folder
-- `spotiflow_cache/` — Spotiflow cache directory
+- `instanseg_models/` — local InstanSeg model folders
+- `spotiflow_models/` — local Spotiflow model cache folder
 - `PythonEnvs/` — where the portable Python environment lives
 
 ## Quick setup (5–10 minutes)
@@ -99,7 +100,9 @@ What the launcher does
 - Sets `QUPATH_BASE` to this folder and environment variables for local model paths:
   - `STARDIST_LOCAL_MODELS_PATH` -> `stardist_models`
   - `CELLPOSE_LOCAL_MODELS_PATH` -> `cellpose_models`
-  - `SPOTIFLOW_CACHE_DIR` -> `spotiflow_cache`
+  - `INSTANSEG_LOCAL_MODELS_PATH` -> `instanseg_models`
+  - `SPOTIFLOW_LOCAL_MODELS_PATH` -> `spotiflow_models`
+  - `SPOTIFLOW_CACHE_DIR` -> `spotiflow_models`
 - Runs QuPath console once to import `QuPathPrefs/QuPathPlus.xml` via the bootstrap script
 - Starts the QuPath 0.6.0 GUI
 
@@ -124,7 +127,9 @@ What the launcher does
 
 - StarDist models: place or keep them in `stardist_models/`
 - Cellpose models: place or keep them in `cellpose_models/`
-- Spotiflow cache: will be written to `spotiflow_cache/`
+- InstanSeg models: place or keep extracted BioImage.IO model folders in `instanseg_models/`
+- Spotiflow models/cache: place or keep Spotiflow pretrained model zips and extracted folders in `spotiflow_models/`
+  (`SPOTIFLOW_LOCAL_MODELS_PATH` is used by scripts; `SPOTIFLOW_CACHE_DIR` is used by the Spotiflow Python package.)
 
 These locations are pre-wired by the launcher using environment variables so QuPath and related tools can find them.
 
@@ -140,7 +145,7 @@ These locations are pre-wired by the launcher using environment variables so QuP
   - Use an Anaconda Prompt to run the conda commands; ensure they complete without errors
 
 - Models aren’t listed
-  - Check that `stardist_models/` and `cellpose_models/` exist and contain the expected model folders/files
+  - Check that `stardist_models/`, `cellpose_models/`, `instanseg_models/`, and `spotiflow_models/` exist and contain the expected model folders/files
   - Close and re-open QuPath after adding models
 
 - OMERO extension missing

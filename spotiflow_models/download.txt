@@ -1,0 +1,38 @@
+Spotiflow model cache download instructions
+==========================================
+
+Do not commit the downloaded Spotiflow model cache to Git.
+The full cache contains files larger than GitHub's 100 MB limit.
+
+The launcher sets:
+
+  SPOTIFLOW_LOCAL_MODELS_PATH=%QUPATH_BASE%\spotiflow_models
+  SPOTIFLOW_CACHE_DIR=%SPOTIFLOW_LOCAL_MODELS_PATH%
+
+To download all pretrained models registered by the installed Spotiflow package,
+run this from the repository root:
+
+  set SPOTIFLOW_CACHE_DIR=%CD%\spotiflow_models
+  PythonEnvs\cellpose3_spotiflow\python.exe -c "from spotiflow.model.pretrained import list_registered, get_pretrained_model_path; [print(f'{name}: {get_pretrained_model_path(name)}') for name in list_registered()]"
+
+This downloads the model zips and extracted model folders under:
+
+  spotiflow_models\models
+
+Keep the zip files in that folder. Spotiflow uses them as part of its cache and
+may re-download models if they are removed.
+
+Bundled registry used when this repository was prepared: Spotiflow 0.6.5
+
+Registered models:
+
+  general
+  hybiss
+  synth_complex
+  synth_3d
+  smfish_3d
+  fluo_live
+
+Model source release:
+
+  https://github.com/weigertlab/spotiflow-models/releases/tag/0.6.0

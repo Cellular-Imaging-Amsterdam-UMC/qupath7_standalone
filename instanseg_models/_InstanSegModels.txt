@@ -1,0 +1,11 @@
+Place InstanSeg BioImage.IO model folders here.
+
+Bundled for the QuPath InstanSeg extension model index:
+- brightfield_nuclei
+  Source: https://github.com/instanseg/instanseg/releases/download/instanseg_models_v0.1.1/brightfield_nuclei.zip
+- fluorescence_nuclei_and_cells
+  Source: https://github.com/instanseg/instanseg/releases/download/instanseg_models_v0.1.1/fluorescence_nuclei_and_cells.zip
+- single_channel_nuclei
+  Source: https://github.com/instanseg/instanseg/releases/download/instanseg_models_v0.1.2/single_channel_nuclei.zip
+
+The launcher sets INSTANSEG_LOCAL_MODELS_PATH to this folder.

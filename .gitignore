@@ -8,3 +8,11 @@ QuPath-v0.7.0-Windows/
 QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
 releases_zips/  
 QuPath-Course.zip
+
+# Local model caches and generated extension-test outputs
+spotiflow_cache/
+spotiflow_models/*
+!spotiflow_models/download.txt
+extensions_test/qupath-extension-smoke-project/
+extensions_test/spotiflow-cli-test/
+extensions_test/spotiflow-temp/

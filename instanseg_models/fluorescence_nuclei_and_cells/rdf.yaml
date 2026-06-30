@@ -1,0 +1,102 @@
+%YAML 1.2
+---
+name: fluorescence_nuclei_and_cells
+description: 'An InstanSeg model trained for instance segmentation. This model originates
+  from model id: 1827669'
+covers:
+  - cover.png
+authors:
+  - affiliation: School of Informatics, University of Edinburgh
+    name: Thibaut Goldsborough
+    github_user: ThibautGoldsborough
+attachments:
+  - source: instanseg_preprocess.ijm
+    sha256: 53376aec6738fb19eab1ace9308c383ee04e46af2a3acf7e70b5862919dca86c
+  - source: instanseg_postprocess.ijm
+    sha256: 0886f52737326dba0c6d53528909d746e75e0dce7a0cb41e855a648f8133ba88
+cite:
+  - text: 'If you use InstanSeg for nucleus segmentation of brightfield histology images,
+      please cite:'
+    doi: 10.48550/arXiv.2408.15954
+  - text: 'If you use InstanSeg for nucleus and/or cell segmentation in fluorescence images,
+      please cite:'
+    doi: 10.1101/2024.09.04.611150
+license: Apache-2.0
+git_repo: https://github.com/instanseg/instanseg
+version: 0.1.1
+format_version: 0.5.4
+type: model
+documentation: fluorescence_nuclei_and_cells_README.md
+inputs:
+  - id: raw
+    axes:
+      - type: batch
+      - size:
+          min: 1
+          step: 1
+        description: Channel axis for channel invariant models
+        type: index
+      - size:
+          min: 32
+          step: 1
+        id: y
+        type: space
+        unit: micrometer
+        scale: 0.5
+      - size:
+          min: 32
+          step: 1
+        id: x
+        type: space
+        unit: micrometer
+        scale: 0.5
+    test_tensor:
+      source: test-input.npy
+      sha256: 2c65ea28d752e79281f530ef5292b06fb221e9b314908d7e9092efaba02168ff
+    data:
+      type: float32
+    preprocessing:
+      - id: ensure_dtype
+        kwargs:
+          dtype: float32
+      - id: scale_range
+        kwargs:
+          axes:
+            - x
+            - y
+          min_percentile: 0.1
+          max_percentile: 99.9
+          eps: 1e-06
+      - id: ensure_dtype
+        kwargs:
+          dtype: float32
+outputs:
+  - id: instance_segmentation
+    axes:
+      - type: batch
+      - type: channel
+        channel_names:
+          - nuclei
+          - cells
+      - size:
+          tensor_id: raw
+          axis_id: y
+        id: y
+        type: space
+        unit: micrometer
+        scale: 0.5
+      - size:
+          tensor_id: raw
+          axis_id: x
+        id: x
+        type: space
+        unit: micrometer
+        scale: 0.5
+    test_tensor:
+      source: test-output_instance_segmentation.npy
+      sha256: c723b2b160a1803dbe1933757334416ae8c0b29e561175a145d27669bd9f2924
+weights:
+  torchscript:
+    source: instanseg.pt
+    sha256: 636833d26b5afcc03bde1357b3e669cf015e91dd1edda863aa51c19eee986562
+    pytorch_version: 2.0.0
