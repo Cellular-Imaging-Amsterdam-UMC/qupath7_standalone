@@ -1,6 +1,6 @@
 // *************************************************************
 //  Cellpose 2D Training – Train a custom model (QuPath 0.6.x)
-// 
+//
 //  Features:
 //  - Base model selection: train from scratch ("None") or transfer learn from existing model
 //  - Channel selection following Cellpose CLI conventions:
@@ -15,7 +15,7 @@
 //************************************************************/
 
 import qupath.ext.biop.cellpose.Cellpose2D
-import qupath.lib.gui.dialogs.Dialogs
+import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
 import qupath.lib.gui.QuPathGUI
 import qupath.opencv.ops.ImageOps
@@ -58,13 +58,13 @@ if (envDir) {
         def modelFiles = envDirFile.listFiles()?.findAll { f ->
             if (!f.isFile()) return false
             def lower = f.name.toLowerCase()
-            def excluded = (lower == 'cpsam') || 
-                           (lower == 'cpsam.pb') || 
+            def excluded = (lower == 'cpsam') ||
+                           (lower == 'cpsam.pb') ||
                            lower.startsWith('size_') ||
                            lower.startsWith('_-')
             return !excluded
         } ?: []
-        
+
         // Add found models to choices
         baseModelChoices.addAll(modelFiles.collect { it.name }.sort { it.toLowerCase() })
     }
@@ -114,11 +114,11 @@ def validationRegions = []
 for (entry in projectImages) {
     def hierarchy = entry.readHierarchy()
     def allAnnotations = hierarchy.getAnnotationObjects()
-    
+
     for (annotation in allAnnotations) {
         def pathClass = annotation.getPathClass()
         if (pathClass == null) continue
-        
+
         def className = pathClass.getName()
         if (className == "Training") {
             trainingRegions << [entry: entry, annotation: annotation, hierarchy: hierarchy]
@@ -148,7 +148,7 @@ for (regionInfo in allRegions) {
     def region = regionInfo.annotation
     def entry = regionInfo.entry
     def hierarchy = regionInfo.hierarchy
-    
+
     // Get all annotations that are contained within this region
     def regionROI = region.getROI()
     def containedAnnotations = hierarchy.getAnnotationObjects().findAll { child ->
@@ -160,10 +160,10 @@ for (regionInfo in allRegions) {
         def centroidY = childROI.getCentroidY()
         return regionROI.contains(centroidX, centroidY)
     }
-    
+
     def regionClass = region.getPathClass()?.getName() ?: "Unknown"
     def imageName = entry.getImageName()
-    
+
     if (containedAnnotations.isEmpty()) {
         errors << "${regionClass} region in '${imageName}' contains no cell annotations"
     }
@@ -175,31 +175,31 @@ if (!allRegions.isEmpty()) {
     def firstROI = allRegions[0].annotation.getROI()
     def refWidth = Math.round(firstROI.getBoundsWidth())
     def refHeight = Math.round(firstROI.getBoundsHeight())
-    
+
     def sizeMismatches = []
     for (regionInfo in allRegions) {
         def roi = regionInfo.annotation.getROI()
         def width = Math.round(roi.getBoundsWidth())
         def height = Math.round(roi.getBoundsHeight())
-        
+
         if (width != refWidth || height != refHeight) {
             def regionClass = regionInfo.annotation.getPathClass()?.getName() ?: "Unknown"
             def imageName = regionInfo.entry.getImageName()
             sizeMismatches << "${regionClass} in '${imageName}': ${width}×${height} px"
         }
     }
-    
+
     if (!sizeMismatches.isEmpty()) {
         errors << "Region size mismatch! Expected ${refWidth}×${refHeight} px, but found:\n    - " + sizeMismatches.join("\n    - ")
     }
-    
+
     println "  Reference region size: ${refWidth}×${refHeight} px"
 }
 
 // Show errors and abort if any
 if (!errors.isEmpty()) {
     def errorMessage = "Pre-training validation failed:\n\n• " + errors.join("\n• ")
-    Dialogs.showErrorMessage("Training Validation Failed", errorMessage)
+    GuiDialogs.showErrorMessage("Training Validation Failed", errorMessage)
     println "VALIDATION FAILED:\n" + errorMessage
     return
 }
@@ -287,7 +287,7 @@ if (showSettingsDialog) {
         .addBooleanParameter("saveFlows", "Save flow fields", saveFlowsDefault,
             "Save flow fields during training (useful for debugging)")
 
-    if (!Dialogs.showParameterDialog("Cellpose Training Parameters", params)) {
+    if (!GuiDialogs.showParameterDialog("Cellpose Training Parameters", params)) {
         println "Cellpose training: cancelled by user."
         return
     }
@@ -339,7 +339,7 @@ if (chan2Index < 0)
 def getUniqueModelName = { File dir, String baseName ->
     def candidate = new File(dir, baseName)
     if (!candidate.exists()) return baseName
-    
+
     // Try numbered versions
     int counter = 1
     while (true) {
@@ -385,7 +385,7 @@ try {
     // Add preprocessing if specified
     if (meanfiltersize > 0)
         builder.preprocess(ImageOps.Filters.mean(meanfiltersize))
-    
+
     if (gaussianfiltersize > 0)
         builder.preprocess(ImageOps.Filters.gaussianBlur(gaussianfiltersize as double))
 
@@ -435,11 +435,11 @@ try {
     cellpose.showTrainingGraph()
 
     // Show success message
-    Dialogs.showInfoNotification("Cellpose Training", 
+    GuiDialogs.showInfoNotification("Cellpose Training",
         "Training complete!\nModel saved as: ${finalModelName}\nLocation: ${modelsDir.absolutePath}")
 
 } catch (Exception e) {
-    Dialogs.showErrorMessage("Cellpose Training", e.getMessage())
+    GuiDialogs.showErrorMessage("Cellpose Training", e.getMessage())
     println "Error during Cellpose training: ${e.getMessage()}"
     e.printStackTrace()
 }

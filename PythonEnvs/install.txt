@@ -1,4 +1,4 @@
-# Create here a combined Cellpose3 and Spotiflow python environment
+# Create here a combined Cellpose3, Spotiflow, CI-Deconvolve python environment
 # in subfolder cellpose3_spotiflow of the PythonEnvs subfolder of the QuPath-Course folder
 # replace [yourpath] with the base QuPath-Course folder
 
@@ -7,3 +7,4 @@ conda activate [yourpath]/PythonEnvs/cellpose3_spotiflow
 pip install cellpose[gui]==3.1.1.3
 pip install scikit-image
 pip install spotiflow
+pip install ci-deconvolve

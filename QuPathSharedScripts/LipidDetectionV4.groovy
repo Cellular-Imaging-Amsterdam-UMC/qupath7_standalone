@@ -33,7 +33,7 @@
 import qupath.ext.biop.cellpose.Cellpose2D
 import qupath.opencv.ops.ImageOps
 
-import qupath.lib.gui.dialogs.Dialogs
+import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.objects.PathObjects
 import qupath.lib.objects.PathObject
 import qupath.lib.objects.classes.PathClass
@@ -147,7 +147,7 @@ String MEAS_HAS_NUCLEUS        = "Cellpose nucleus: Present"
 def imageData = getCurrentImageData()
 def server = getCurrentServer()
 if (imageData == null || server == null) {
-    Dialogs.showErrorMessage("Combined Cellpose + Spotiflow", "No image is open.")
+    GuiDialogs.showErrorMessage("Combined Cellpose + Spotiflow", "No image is open.")
     return
 }
 
@@ -830,7 +830,7 @@ if (REMOVE_INTERMEDIATE_CELLPOSE_OBJECTS) {
 fireHierarchyUpdate()
 
 if (finalCells.isEmpty()) {
-    Dialogs.showErrorMessage("Combined Cellpose + Spotiflow", "No final cell objects were created; stopping before Spotiflow.")
+    GuiDialogs.showErrorMessage("Combined Cellpose + Spotiflow", "No final cell objects were created; stopping before Spotiflow.")
     return
 }
 
@@ -857,7 +857,7 @@ def exportRecords = exportCellPatches(datasetDir, finalCells, spotsChannelName)
 
 if (exportRecords.isEmpty()) {
     deleteRecursive(tempRoot)
-    Dialogs.showErrorMessage("Combined Cellpose + Spotiflow", "Failed to export cell patches for Spotiflow.")
+    GuiDialogs.showErrorMessage("Combined Cellpose + Spotiflow", "Failed to export cell patches for Spotiflow.")
     return
 }
 println "Exported ${exportRecords.size()} cell patches."
@@ -869,7 +869,7 @@ try {
     println "Spotiflow python command finished successfully."
 } catch (Exception e) {
     deleteRecursive(tempRoot)
-    Dialogs.showErrorMessage("Spotiflow", e.getMessage())
+    GuiDialogs.showErrorMessage("Spotiflow", e.getMessage())
     println "Error during Spotiflow execution: ${e.getMessage()}"
     return
 }

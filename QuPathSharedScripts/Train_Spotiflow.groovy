@@ -99,7 +99,7 @@
  *************************************************************/
 
 import qupath.lib.gui.QuPathGUI
-import qupath.lib.gui.dialogs.Dialogs
+import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.roi.RectangleROI
 import qupath.lib.regions.RegionRequest
 import qupath.lib.images.writers.TileExporter
@@ -136,7 +136,7 @@ println "INFO: Starting script at " + new Date()
 
 def project = QuPathGUI.getInstance().getProject()
 if (project == null) {
-    Dialogs.showErrorMessage("Spotiflow Export", "No project open.")
+    GuiDialogs.showErrorMessage("Spotiflow Export", "No project open.")
     return
 }
 def baseDirObj = project.getBaseDirectory()
@@ -190,7 +190,7 @@ def recsTrain = []; def recsVal = []
 // ============== LOOP OVER PROJECT ENTRIES ==============
 def entries = project.getImageList()
 if (entries == null || entries.isEmpty()) {
-    Dialogs.showErrorMessage("Spotiflow Export", "Project contains no images.")
+    GuiDialogs.showErrorMessage("Spotiflow Export", "Project contains no images.")
     return
 }
 
@@ -430,7 +430,7 @@ print("[PY] Done")
         println "INFO: Training finished with exit code ${p.exitValue()}."
         println "INFO: Model directory: ${new File(datasetRoot, "trained_model")}"
     } catch (Exception e) {
-        Dialogs.showErrorMessage("Spotiflow Train", "Starting API training failed:\n${e.getMessage()}")
+        GuiDialogs.showErrorMessage("Spotiflow Train", "Starting API training failed:\n${e.getMessage()}")
     }
 } else {
     println "INFO: Dataset ready in: ${datasetRoot}"

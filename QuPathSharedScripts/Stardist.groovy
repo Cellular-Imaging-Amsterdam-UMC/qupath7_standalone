@@ -26,7 +26,7 @@
  *************************************************************/
 
 import qupath.ext.stardist.StarDist2D
-import qupath.lib.gui.dialogs.Dialogs
+import qupath.lib.gui.dialogs.Dialogs as GuiDialogs
 import qupath.lib.plugins.parameters.ParameterList
 import qupath.opencv.ops.ImageOps
 
@@ -87,7 +87,7 @@ if (cal == null)
 // ---------------------------
 def pathObjects = getSelectedObjects()
 if (pathObjects == null || pathObjects.isEmpty()) {
-    Dialogs.showErrorMessage("StarDist", "Please select at least one parent object (e.g., ROI or annotation).")
+    GuiDialogs.showErrorMessage("StarDist", "Please select at least one parent object (e.g., ROI or annotation).")
     return
 }
 
@@ -157,7 +157,7 @@ if (showSettingsDialog) {
         .addBooleanParameter("excludeOnBorders", "Exclude detections on borders", excludeOnBordersDefault,
             "If enabled, removes detections touching image borders")
 
-    if (!Dialogs.showParameterDialog("StarDist parameters", params)) {
+    if (!GuiDialogs.showParameterDialog("StarDist parameters", params)) {
         println "StarDist: cancelled by user."
         return
     }
@@ -259,7 +259,7 @@ try {
     }
 
 } catch (Exception e) {
-    Dialogs.showErrorMessage("StarDist", e.getMessage())
+    GuiDialogs.showErrorMessage("StarDist", e.getMessage())
     println "Error during StarDist execution: ${e.getMessage()}"
     println "Correct the settings or selection and try again."
 }
