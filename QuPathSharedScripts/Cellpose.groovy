@@ -1,5 +1,5 @@
 // *************************************************************
-//  Cellpose 2D – Detection within selected parent objects (QuPath 0.6.x)
+//  Cellpose 2D – Detection within selected parent objects (QuPath 0.7.x)
 // 
 //  Features:
 //  - Model dropdown from CELLPOSE_LOCAL_MODELS_PATH (filenames only)

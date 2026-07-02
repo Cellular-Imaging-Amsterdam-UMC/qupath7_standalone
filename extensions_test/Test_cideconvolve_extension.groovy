@@ -93,7 +93,7 @@ def newParameters = { String format ->
 println "\n========== CI-Deconvolve extension smoke test =========="
 File baseDir = findBaseDir()
 File testImage = requireFile(new File(baseDir, "extensions_test/${TEST_IMAGE_NAME}"), "Test image")
-File pythonExe = requireFile(new File(baseDir, "PythonEnvs/cellpose3_spotiflow/python.exe"), "CI-Deconvolve Python")
+File pythonExe = requireFile(new File(baseDir, "PythonEnvs/qupathenv/python.exe"), "CI-Deconvolve Python")
 File montageHelper = requireFile(new File(baseDir, "extensions_test/cideconvolve_montage.py"), "Montage helper")
 File outputRoot = new File(baseDir, "extensions_test/${OUTPUT_ROOT_NAME}")
 File montageFile = new File(baseDir, "extensions_test/${MONTAGE_NAME}")

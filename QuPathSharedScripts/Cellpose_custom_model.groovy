@@ -1,5 +1,5 @@
 // *************************************************************
-//  Run Custom Cellpose Model – Detection within selected parent objects (QuPath 0.6.x)
+//  Run Custom Cellpose Model – Detection within selected parent objects (QuPath 0.7.x)
 //
 //  Features:
 //  - Model selection from project's models folder (created by training script)

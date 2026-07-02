@@ -1,5 +1,5 @@
 /*************************************************************
- * StarDist 2D – Nuclei detection within selected parent objects (QuPath 0.6.x)
+ * StarDist 2D – Nuclei detection within selected parent objects (QuPath 0.7.x)
  *
  * PURPOSE
  * - Run StarDist 2D nucleus detection inside *selected* parent objects.
@@ -12,7 +12,7 @@
  *     true  = show a dialog to set parameters interactively (model path is NOT asked).
  *
  * REQUIREMENTS
- * - QuPath 0.6.x + qupath-extension-stardist.
+ * - QuPath 0.7.x + qupath-extension-stardist.
  * - Environment variable STARDIST_LOCAL_MODELS_PATH must point to a folder
  *   containing StarDist .pb models.
  * - OpenCV extension enabled if you use the mean filter preprocessing step.

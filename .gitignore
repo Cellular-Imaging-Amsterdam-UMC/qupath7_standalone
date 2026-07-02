@@ -3,11 +3,14 @@ __pycache__/
 *.pyo
 *.pyd
 PythonEnvs/cellpose3_spotiflow/
+PythonEnvs/qupathenv/
 QuPath-v0.6.0-Windows/
 QuPath-v0.7.0-Windows/
 QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
 releases_zips/  
 QuPath-Course.zip
+createzip/*.zip
+createzip/output/
 
 # Local model caches and generated extension-test outputs
 spotiflow_cache/

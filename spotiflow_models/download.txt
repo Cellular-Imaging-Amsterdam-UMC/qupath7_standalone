@@ -13,7 +13,7 @@ To download all pretrained models registered by the installed Spotiflow package,
 run this from the repository root:
 
   set SPOTIFLOW_CACHE_DIR=%CD%\spotiflow_models
-  PythonEnvs\cellpose3_spotiflow\python.exe -c "from spotiflow.model.pretrained import list_registered, get_pretrained_model_path; [print(f'{name}: {get_pretrained_model_path(name)}') for name in list_registered()]"
+  PythonEnvs\qupathenv\python.exe -c "from spotiflow.model.pretrained import list_registered, get_pretrained_model_path; [print(f'{name}: {get_pretrained_model_path(name)}') for name in list_registered()]"
 
 This downloads the model zips and extracted model folders under:
 

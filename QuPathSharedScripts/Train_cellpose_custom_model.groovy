@@ -1,5 +1,5 @@
 // *************************************************************
-//  Cellpose 2D Training – Train a custom model (QuPath 0.6.x)
+//  Cellpose 2D Training – Train a custom model (QuPath 0.7.x)
 //
 //  Features:
 //  - Base model selection: train from scratch ("None") or transfer learn from existing model

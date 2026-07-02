@@ -1,24 +1,24 @@
-# QuPath Course – Portable QuPath 0.6.0 (Windows)
+# QuPath Standalone - Portable QuPath 0.7.0 (Windows)
 
-This repository contains a portable setup to run QuPath 0.6.0 with local StarDist/Cellpose models and optional Spotiflow support, without installing anything system-wide. You unzip QuPath into this folder, create a small Python environment for Cellpose and Spotiflow, optionally add the OMERO extension, and start QuPath via the provided launcher.
+This repository contains a portable setup to run QuPath 0.7.0 with local StarDist, Cellpose, InstanSeg, Spotiflow, and CI-Deconvolve support. You unzip QuPath into this folder, create the Python environment under `PythonEnvs`, and start QuPath via the provided launcher.
 
 ## What you’ll get
 
 - A self-contained QuPath workspace you can copy to a USB drive or share with others
-- Pre-wired local model folders for StarDist and Cellpose
-- A one-click launcher (`RunQuPath6.0.cmd`) that imports prefs and starts QuPath
-- Optional Spotiflow support via the same Python environment
+- Pre-wired local model folders for StarDist, Cellpose, InstanSeg, and Spotiflow
+- A one-click launcher (`RunQuPath7.0.cmd`) that imports prefs and starts QuPath
+- Cellpose, Spotiflow, and CI-Deconvolve Python support via the same environment
 
 ## Requirements
 
 - Windows 10/11
-- A recent Miniconda/Anaconda installation (for the Python environment)
+- A recent mamba, micromamba, conda, uv, or Python 3.12 installation
 - Permissions to run unsigned apps (you may need to “Allow” in Windows SmartScreen)
 
 ## Folder overview (important parts)
 
-- `QuPath-v0.6.0-Windows/` — QuPath app (you download this; see below)
-- `RunQuPath6.0.cmd` — the launcher (imports prefs, then starts QuPath)
+- `QuPath-v0.7.0-Windows/` — QuPath app (you download this; see below)
+- `RunQuPath7.0.cmd` — the launcher (imports prefs, then starts QuPath)
 - `QuPathPrefs/` — preset preferences and bootstrap script
   - `BootstrapAndImportPrefs.groovy` — imports `QuPathPlus.xml` on first run
   - `QuPathPlus.xml` — presets paths (extensions, scripts, Python paths, etc.)
@@ -31,68 +31,44 @@ This repository contains a portable setup to run QuPath 0.6.0 with local StarDis
 - `spotiflow_models/` — local Spotiflow model cache folder
 - `PythonEnvs/` — where the portable Python environment lives
 
-## Quick setup (5–10 minutes)
+## Quick setup
 
-### Step 1 — Download QuPath 0.6.0 (Windows)
+### Step 1 - Download QuPath 0.7.0 (Windows)
 
-- Get the official zip from the QuPath GitHub releases: [QuPath-v0.6.0-Windows.zip](https://github.com/qupath/qupath/releases/download/v0.6.0/QuPath-v0.6.0-Windows.zip)
-- Unzip it and place the resulting folder `QuPath-v0.6.0-Windows` directly inside this `QuPath-Course` folder, so you end up with:
-  `QuPath-Course/QuPath-v0.6.0-Windows/QuPath-0.6.0.exe`
+- Get the official zip from the QuPath GitHub releases: [QuPath-v0.7.0-Windows.zip](https://github.com/qupath/qupath/releases/download/v0.7.0/QuPath-v0.7.0-Windows.zip)
+- Unzip it and place the resulting folder `QuPath-v0.7.0-Windows` directly inside this repository folder, so you end up with:
+  `QuPath7-StandAlone/QuPath-v0.7.0-Windows/QuPath-0.7.0.exe`
 
-### Step 2 — Create the Python environment for Cellpose + Spotiflow
+### Step 2 - Create the Python environment
 
-- Open “Anaconda Prompt” (or a cmd where conda is available)
-- Replace <PATH_TO_COURSE> with the full path to this folder. Example: `C:\QuPath-Course`
+- Open a command prompt where mamba, micromamba, conda, uv, or Python 3.12 is available.
+- Run the installer from the repository root:
 
 ```cmd
-set QCOURSE=<PATH_TO_COURSE>
-conda create -y -p "%QCOURSE%\PythonEnvs\cellpose3_spotiflow" python=3.11
-conda activate "%QCOURSE%\PythonEnvs\cellpose3_spotiflow"
-pip install "cellpose[gui]==3.1.1.2"
-pip install spotiflow
+PythonEnvs\install.cmd
 ```
 
 Notes
 
-- These commands mirror `PythonEnvs\install.txt` and create a portable, path-pinned environment under `PythonEnvs/cellpose3_spotiflow`.
-- The provided prefs file (`QuPathPrefs/QuPathPlus.xml`) expects the Python executable at `PythonEnvs\cellpose3_spotiflow\python.exe` relative to this folder.
+- The installer creates a portable, path-pinned environment under `PythonEnvs\qupathenv`.
+- Package requirements live in `PythonEnvs\requirements.txt`.
+- PyTorch is installed from `https://download.pytorch.org/whl/cu126`.
+- The provided prefs file (`QuPathPrefs/QuPathPlus.xml`) expects the Python executable at `PythonEnvs\qupathenv\python.exe` relative to this folder.
 
 Optional: NVIDIA GPU acceleration (Windows)
 
-If your PC has an NVIDIA GPU and you want faster inference/training, install a CUDA-enabled PyTorch into the same environment before using Cellpose/Spotiflow. Always follow the instructions from the official PyTorch site for your CUDA/driver version:
-
-- PyTorch install selector: [pytorch.org/get-started/locally](https://pytorch.org/get-started/locally/)
-
-Example workflow (adjust the PyTorch command per the website):
+The default requirements install CUDA 12.6 PyTorch wheels. The installer prints a quick CUDA check after installation:
 
 ```cmd
-set QCOURSE=<PATH_TO_COURSE>
-conda activate "%QCOURSE%\PythonEnvs\cellpose3_spotiflow"
-
-REM Install CUDA-enabled PyTorch per your system (example below uses the PyTorch-provided index URL)
-REM Replace the URL with the one recommended by the PyTorch selector for your CUDA version
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-
-REM (Re)install user packages afterwards if needed
-pip install "cellpose[gui]==3.1.1.2"
-pip install spotiflow
-
-REM Quick check
-"%QCOURSE%\PythonEnvs\cellpose3_spotiflow\python.exe" -c "import torch; print('CUDA available:', torch.cuda.is_available()); print('CUDA version:', getattr(torch.version, 'cuda', None)); print('GPU count:', torch.cuda.device_count())"
+PythonEnvs\qupathenv\python.exe -c "import torch; print('CUDA available:', torch.cuda.is_available()); print('CUDA version:', getattr(torch.version, 'cuda', None)); print('GPU count:', torch.cuda.device_count())"
 ```
 
-Notes for GPU
+### Step 3 - Start QuPath from this folder
 
-- Ensure you have recent NVIDIA drivers installed.
-- The exact wheel you install depends on your CUDA version; always use the PyTorch website to pick the correct command.
-- Keeping the same environment path means you do not need to change any QuPath preferences.
-
-### Step 3 — Start QuPath from this folder
-
-- Double-click `RunQuPath6.0.cmd` (or run it from cmd):
+- Double-click `RunQuPath7.0.cmd` (or run it from cmd):
 
 ```cmd
-"RunQuPath6.0.cmd"
+"RunQuPath7.0.cmd"
 ```
 
 What the launcher does
@@ -104,11 +80,11 @@ What the launcher does
   - `SPOTIFLOW_LOCAL_MODELS_PATH` -> `spotiflow_models`
   - `SPOTIFLOW_CACHE_DIR` -> `spotiflow_models`
 - Runs QuPath console once to import `QuPathPrefs/QuPathPlus.xml` via the bootstrap script
-- Starts the QuPath 0.6.0 GUI
+- Starts the QuPath 0.7.0 GUI
 
-### Step 4 — Add the OMERO extension (manually in QuPath)
+### Step 4 - Add optional extensions manually in QuPath
 
-- Open QuPath 0.6.0
+- Open QuPath 0.7.0
 - Go to Extensions > Manage extensions
 - Search for “OMERO” and click Install
 - Restart QuPath when prompted
@@ -118,7 +94,7 @@ What the launcher does
 - In QuPath: Edit > Preferences …
   - Check that “User path” points to `.../QuPathExtensions`
   - Check that “Scripts path” points to `.../QuPathSharedScripts`
-  - Cellpose and Spotiflow Python paths: both should point to `.../PythonEnvs/cellpose3_spotiflow/python.exe`
+  - Cellpose and Spotiflow Python paths: both should point to `.../PythonEnvs\qupathenv\python.exe`
 - Tools > Cellpose/StarDist should discover the local model folders (if not, see Troubleshooting)
 - OMERO: Extensions > Manage extensions should list the installed OMERO extension
 - Optional GPU: Run the quick check command above and confirm “CUDA available: True”
@@ -136,13 +112,13 @@ These locations are pre-wired by the launcher using environment variables so QuP
 ## Troubleshooting
 
 - QuPath doesn’t start or the launcher can’t find QuPath
-  - Ensure the folder is exactly `QuPath-v0.6.0-Windows` and sits directly in this `QuPath-Course` folder
-  - You should have `QuPath-v0.6.0-Windows\QuPath-0.6.0.exe`
+  - Ensure the folder is exactly `QuPath-v0.7.0-Windows` and sits directly in this repository folder
+  - You should have `QuPath-v0.7.0-Windows\QuPath-0.7.0.exe`
 
 - Cellpose/Spotiflow not detected in QuPath
-  - Verify the Python exe exists at `PythonEnvs\cellpose3_spotiflow\python.exe`
-  - If you created the env elsewhere, re-create it using the exact path above or update the paths in `QuPathPrefs/QuPathPlus.xml` and re-run the launcher
-  - Use an Anaconda Prompt to run the conda commands; ensure they complete without errors
+  - Verify the Python exe exists at `PythonEnvs\qupathenv\python.exe`
+  - If you created the env elsewhere, re-create it using `PythonEnvs\install.cmd` or update the paths in `QuPathPrefs/QuPathPlus.xml` and re-run the launcher
+  - Use a prompt where mamba, micromamba, conda, uv, or Python 3.12 is available
 
 - Models aren’t listed
   - Check that `stardist_models/`, `cellpose_models/`, `instanseg_models/`, and `spotiflow_models/` exist and contain the expected model folders/files
@@ -182,8 +158,8 @@ These locations are pre-wired by the launcher using environment variables so QuP
 
 ## Updating or customizing
 
-- QuPath version: If you use a different QuPath version, update paths in `RunQuPath6.0.cmd` accordingly
-- Python: If you need different package versions, adjust `PythonEnvs\install.txt` and recreate the env
+- QuPath version: If you use a different QuPath version, update paths in `RunQuPath7.0.cmd` accordingly
+- Python: If you need different package versions, adjust `PythonEnvs\requirements.txt` and recreate the env
 - Extensions: Put .jar files under `QuPathExtensions\extensions\`
 - Scripts: Put custom scripts under `QuPathSharedScripts\`
 

@@ -134,7 +134,7 @@ def resolveInstanSegModel = { File baseDir ->
 // ---------------------------
 File baseDir = findBaseDir()
 File testImage = requireFile(new File(baseDir, "extensions_test/${TEST_IMAGE_NAME}"), "Test image")
-File pythonExe = requireFile(new File(baseDir, "PythonEnvs/cellpose3_spotiflow/python.exe"), "Cellpose/Spotiflow Python")
+File pythonExe = requireFile(new File(baseDir, "PythonEnvs/qupathenv/python.exe"), "Cellpose/Spotiflow Python")
 File stardistModel = requireFile(new File(baseDir, "stardist_models/${STARDIST_MODEL_NAME}"), "StarDist model")
 File cellposeNucleiModel = requireFile(new File(baseDir, "cellpose_models/${CELLPOSE_NUCLEI_MODEL_NAME}"), "Cellpose nuclei model")
 File cellposeCellsModel = requireFile(new File(baseDir, "cellpose_models/${CELLPOSE_CELLS_MODEL_NAME}"), "Cellpose cells model")

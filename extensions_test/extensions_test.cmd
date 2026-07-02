@@ -32,7 +32,7 @@ if not exist "%TEST_SCRIPT%" (
 )
 
 if exist "%PORTABLE_CLI_HELPER%" (
-  call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\cellpose3_spotiflow"
+  call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\qupathenv"
 )
 
 echo [INFO] Running segmentation extension smoke test...

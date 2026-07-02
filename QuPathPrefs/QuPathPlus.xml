@@ -28,9 +28,10 @@
 <entry key="projectImportObjects" value="true"/>
 <entry key="cellposeSAMPythonPath" value=""/>
 <entry key="userPath" value="@@BASE@@\QuPathExtensions"/>
-<entry key="spotiflowPythonPath" value="@@BASE@@\PythonEnvs\cellpose3_spotiflow\python.exe"/>
+<entry key="spotiflowPythonPath" value="@@BASE@@\PythonEnvs\qupathenv\python.exe"/>
 <entry key="scriptsPath" value="@@BASE@@\QuPathSharedScripts"/>
-<entry key="cellposePythonPath" value="@@BASE@@\PythonEnvs\cellpose3_spotiflow\python.exe"/>
+<entry key="cideconvolve.pythonPath" value="@@BASE@@\PythonEnvs\qupathenv\python.exe"/>
+<entry key="cellposePythonPath" value="@@BASE@@\PythonEnvs\qupathenv\python.exe"/>
 </map>
 </node>
 </node>

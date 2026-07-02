@@ -1,5 +1,5 @@
 /*************************************************************
- * Spotiflow Foci Detection – Run on existing nuclei annotations (QuPath 0.6.x)
+ * Spotiflow Foci Detection – Run on existing nuclei annotations (QuPath 0.7.x)
  *
  * PURPOSE
  * - Detect foci (spots) inside already detected nuclei annotations using Spotiflow.
@@ -7,7 +7,7 @@
  * - Counts foci per nucleus and adds measurements.
  *
  * REQUIREMENTS
- * - QuPath 0.6.x + qupath-extension-biop-spotiflow
+ * - QuPath 0.7.x + qupath-extension-biop-spotiflow
  * - Nuclei annotations must already exist (from script 01)
  *
  * OUTPUT

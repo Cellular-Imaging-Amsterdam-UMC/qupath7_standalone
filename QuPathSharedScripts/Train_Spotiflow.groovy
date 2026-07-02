@@ -1,5 +1,5 @@
 /**
- * QuPath 0.6.x — Project-wide rectangle patch export + spot points for Spotiflow
+ * QuPath 0.7.x — Project-wide rectangle patch export + spot points for Spotiflow
  * --------------------------------------------------------------------------------
  * 
  * SPOTIFLOW Extension
@@ -65,7 +65,7 @@
  *   - At the end, prints the final counts for train/val/test patches.
  *
  * REQUIREMENTS & ASSUMPTIONS
- *   - QuPath 0.6.x scripting environment (Groovy).
+ *   - QuPath 0.7.x scripting environment (Groovy).
  *   - The requested channel (CHANNEL_NAME) must exist for each exported region.
  *   - Rectangle ROIs must be true rectangles (RectangleROI).
  *   - The script uses QuPath’s TileExporter with:
@@ -95,7 +95,7 @@
 
 /*************************************************************
  * Project-wide rectangle patch export + spot points for Spotiflow
- * QuPath 0.6.x — version:
+ * QuPath 0.7.x — version:
  *************************************************************/
 
 import qupath.lib.gui.QuPathGUI

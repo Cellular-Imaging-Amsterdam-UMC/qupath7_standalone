@@ -1,6 +1,6 @@
 /*************************************************************
  * Cellpose cells + Cellpose nuclei + Spotiflow spots per cell
- * QuPath 0.6.x
+ * QuPath 0.7.x
  * V4: exports separate __cell and __spots CSV files with linked IDs
  *
  * Purpose
@@ -18,7 +18,7 @@
  * - Channel 3 = cytoplasmic / cell staining
  *
  * Requirements
- * - QuPath 0.6.x
+ * - QuPath 0.7.x
  * - qupath-extension-cellpose / BIOP Cellpose extension
  * - qupath-extension-biop-spotiflow
  * - CELLPOSE_LOCAL_MODELS_PATH environment variable points to your local Cellpose models

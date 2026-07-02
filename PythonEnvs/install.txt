@@ -1,10 +1,30 @@
-# Create here a combined Cellpose3, Spotiflow, CI-Deconvolve python environment
-# in subfolder cellpose3_spotiflow of the PythonEnvs subfolder of the QuPath-Course folder
-# replace [yourpath] with the base QuPath-Course folder
+# QuPath Python environment
 
-conda create -p [yourpath]/PythonEnvs/cellpose3_spotiflow python=3.12
-conda activate [yourpath]/PythonEnvs/cellpose3_spotiflow
-pip install cellpose[gui]==3.1.1.3
-pip install scikit-image
-pip install spotiflow
-pip install ci-deconvolve
+This folder contains the installer and requirements for the shared QuPath 7
+Python environment.
+
+Environment name/path:
+
+  PythonEnvs\qupathenv
+
+Recommended install from the repository root:
+
+  PythonEnvs\install.cmd
+
+The installer creates the environment with Python 3.12 using the first available
+tool from mamba, micromamba, conda, uv, or the Windows py launcher. It then runs:
+
+  python -m pip install -r PythonEnvs\requirements.txt
+
+The requirements file installs PyTorch from:
+
+  https://download.pytorch.org/whl/cu126
+
+QuPathPrefs\QuPathPlus.xml, RunQuPath7.0.cmd, and the extension smoke tests all
+expect the Python executable at:
+
+  PythonEnvs\qupathenv\python.exe
+
+If you already have the old PythonEnvs\cellpose3_spotiflow environment, recreate
+the environment instead of moving it; conda-style environments can contain
+absolute paths to the original prefix.

@@ -15,7 +15,7 @@ set SPOTIFLOW_CACHE_DIR=%SPOTIFLOW_LOCAL_MODELS_PATH%
 
 set "PORTABLE_CLI_HELPER=%QUPATH_BASE%\tools\EnsurePortableCLIs.cmd"
 if exist "%PORTABLE_CLI_HELPER%" (
-  call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\cellpose3_spotiflow"
+  call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\qupathenv"
 ) else (
   echo [WARN] Missing helper script "%PORTABLE_CLI_HELPER%"; skipping CLI wrapper check.
 )
