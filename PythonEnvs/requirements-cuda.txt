@@ -1,0 +1,23 @@
+# PyTorch CUDA 12.6 wheels. Keep PyPI as an extra index for all other packages.
+--index-url https://download.pytorch.org/whl/cu126
+--extra-index-url https://pypi.org/simple
+
+# CUDA-enabled PyTorch for Cellpose, Spotiflow, and CI-Deconvolve.
+torch
+torchvision
+
+# QuPath extension Python backends.
+cellpose[gui]==3.1.1.3
+spotiflow==0.6.5
+ci-deconvolve>=0.2.1
+
+# Image IO and processing packages used by the extension tests and scripts.
+numpy==2.0.2
+scikit-image==0.25.2
+opencv-python-headless==4.12.0.88
+tifffile==2025.8.28
+imagecodecs==2025.8.2
+bioio-ome-tiff==1.4.0
+ome-zarr==0.18.0
+zarr==3.1.3
+google-crc32c==1.8.0

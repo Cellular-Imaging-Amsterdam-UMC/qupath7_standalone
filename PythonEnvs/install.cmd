@@ -6,12 +6,32 @@ if "%SCRIPT_DIR:~-1%"=="\" set "SCRIPT_DIR=%SCRIPT_DIR:~0,-1%"
 for %%I in ("%SCRIPT_DIR%\..") do set "QUPATH_BASE=%%~fI"
 
 set "ENV_DIR=%SCRIPT_DIR%\qupathenv"
-set "REQ_FILE=%SCRIPT_DIR%\requirements.txt"
+set "INSTALL_MODE=cuda"
 set "PYTHON_VERSION=3.12"
 set "PYTHON_EXE="
 
+:ParseArgs
+if "%~1"=="" goto ArgsDone
+if /I "%~1"=="/cuda" (
+  set "INSTALL_MODE=cuda"
+  shift
+  goto ParseArgs
+)
+if /I "%~1"=="/cpu" (
+  set "INSTALL_MODE=cpu"
+  shift
+  goto ParseArgs
+)
+echo [ERROR] Unknown option: %~1
+echo         Usage: %~nx0 [/cuda ^| /cpu]
+exit /b 1
+
+:ArgsDone
+set "REQ_FILE=%SCRIPT_DIR%\requirements-%INSTALL_MODE%.txt"
+
 echo [INFO] QuPath base: "%QUPATH_BASE%"
 echo [INFO] Environment: "%ENV_DIR%"
+echo [INFO] Install mode: "%INSTALL_MODE%"
 
 if not exist "%REQ_FILE%" (
   echo [ERROR] Requirements file not found:

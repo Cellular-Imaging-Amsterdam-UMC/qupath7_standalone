@@ -8,6 +8,7 @@ This repository contains a portable setup to run QuPath 0.7.0 with local StarDis
 - Pre-wired local model folders for StarDist, Cellpose, InstanSeg, and Spotiflow
 - A one-click launcher (`RunQuPath7.0.cmd`) that imports prefs and starts QuPath
 - Cellpose, Spotiflow, and CI-Deconvolve Python support via the same environment
+- Diagnostics, catalog checks, and release manifests for easier handoff/support
 
 ## Requirements
 
@@ -19,12 +20,13 @@ This repository contains a portable setup to run QuPath 0.7.0 with local StarDis
 
 - `QuPath-v0.7.0-Windows/` — QuPath app (you download this; see below)
 - `RunQuPath7.0.cmd` — the launcher (imports prefs, then starts QuPath)
+- `RunDiagnostics.cmd` — validates the portable setup from the command line
 - `QuPathPrefs/` — preset preferences and bootstrap script
   - `BootstrapAndImportPrefs.groovy` — imports `QuPathPlus.xml` on first run
   - `QuPathPlus.xml` — presets paths (extensions, scripts, Python paths, etc.)
 - `QuPathExtensions/` — your user extensions folder (QuPath will look here)
-  - `extensions/` — place .jar extensions here (OMERO is installed via the manager)
-- `QuPathSharedScripts/` — shared scripts the launcher points QuPath to
+  - `extensions/` — bundled/cached extension jars and catalog-managed installs
+- `QuPathSharedScripts/` — shared scripts the launcher points QuPath to, including setup checks and export utilities
 - `stardist_models/` — local StarDist models folder
 - `cellpose_models/` — local Cellpose models folder
 - `instanseg_models/` — local InstanSeg model folders
@@ -51,8 +53,10 @@ PythonEnvs\install.cmd
 Notes
 
 - The installer creates a portable, path-pinned environment under `PythonEnvs\qupathenv`.
-- Package requirements live in `PythonEnvs\requirements.txt`.
-- PyTorch is installed from `https://download.pytorch.org/whl/cu126`.
+- CUDA package requirements live in `PythonEnvs\requirements-cuda.txt`.
+- CPU-only package requirements live in `PythonEnvs\requirements-cpu.txt`.
+- `PythonEnvs\install.cmd` defaults to CUDA mode, equivalent to `PythonEnvs\install.cmd /cuda`.
+- On a non-NVIDIA machine, use `PythonEnvs\install.cmd /cpu`.
 - The provided prefs file (`QuPathPrefs/QuPathPlus.xml`) expects the Python executable at `PythonEnvs\qupathenv\python.exe` relative to this folder.
 
 Optional: NVIDIA GPU acceleration (Windows)
@@ -82,12 +86,20 @@ What the launcher does
 - Runs QuPath console once to import `QuPathPrefs/QuPathPlus.xml` via the bootstrap script
 - Starts the QuPath 0.7.0 GUI
 
-### Step 4 - Add optional extensions manually in QuPath
+### Step 4 - Run diagnostics
 
-- Open QuPath 0.7.0
-- Go to Extensions > Manage extensions
-- Search for “OMERO” and click Install
-- Restart QuPath when prompted
+From the repository root:
+
+```cmd
+RunDiagnostics.cmd /quick
+```
+
+Useful maintenance commands:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\CheckExtensionCatalog.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\BuildManifest.ps1
+```
 
 ## Verification checklist
 
@@ -96,7 +108,7 @@ What the launcher does
   - Check that “Scripts path” points to `.../QuPathSharedScripts`
   - Cellpose and Spotiflow Python paths: both should point to `.../PythonEnvs\qupathenv\python.exe`
 - Tools > Cellpose/StarDist should discover the local model folders (if not, see Troubleshooting)
-- OMERO: Extensions > Manage extensions should list the installed OMERO extension
+- OMERO: Extensions > Manage extensions should list OMERO as installed from the local cached catalog
 - Optional GPU: Run the quick check command above and confirm “CUDA available: True”
 
 ## Using local models
@@ -125,7 +137,9 @@ These locations are pre-wired by the launcher using environment variables so QuP
   - Close and re-open QuPath after adding models
 
 - OMERO extension missing
-  - Install it via Extensions > Manage extensions (search “OMERO”) and restart QuPath
+  - Run `RunDiagnostics.cmd /quick`
+  - Check that `QuPathExtensions\extensions\catalogs\QuPath catalog\QuPath OMERO extension\v0.2.4` exists
+  - If it was removed, reinstall it via Extensions > Manage extensions and restart QuPath
 
 - Windows SmartScreen / antivirus warnings
   - Click “More info” > “Run anyway” if you trust QuPath; alternatively, unblock the downloaded zip before extracting (Right-click zip > Properties > Unblock)
@@ -159,9 +173,10 @@ These locations are pre-wired by the launcher using environment variables so QuP
 ## Updating or customizing
 
 - QuPath version: If you use a different QuPath version, update paths in `RunQuPath7.0.cmd` accordingly
-- Python: If you need different package versions, adjust `PythonEnvs\requirements.txt` and recreate the env
+- Python: If you need different package versions, adjust `PythonEnvs\requirements-cuda.txt` or `PythonEnvs\requirements-cpu.txt` and recreate the env
 - Extensions: Put .jar files under `QuPathExtensions\extensions\`
 - Scripts: Put custom scripts under `QuPathSharedScripts\`
+- Release zip: `createzip\createzip.ps1` refreshes `manifest.json` and includes root docs, diagnostics, tools, scripts, models, extensions, and the Python environment
 
 ## License and third‑party notices
 

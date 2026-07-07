@@ -28,11 +28,18 @@ if (-not (Test-Path -LiteralPath $ZipPath)) {
 
 $requiredPaths = @(
     "RunQuPath7.0.cmd",
+    "RunDiagnostics.cmd",
     "QuPath-v0.7.0-Windows\QuPath-0.7.0.exe",
     "QuPathPrefs\QuPathPlus.xml",
     "QuPathExtensions",
     "QuPathSharedScripts",
-    "PythonEnvs\qupathenv\python.exe"
+    "QuPathSharedScripts\README.md",
+    "PythonEnvs\qupathenv\python.exe",
+    "PythonEnvs\requirements-cuda.txt",
+    "PythonEnvs\requirements-cpu.txt",
+    "tools\RunDiagnostics.ps1",
+    "tools\CheckExtensionCatalog.ps1",
+    "tools\BuildManifest.ps1"
 )
 
 $missing = foreach ($rel in $requiredPaths) {
@@ -64,7 +71,7 @@ function Get-ExcludeReason {
     $r = $RelativePath.Replace("\", "/").TrimEnd("/")
 
     if ($r -eq ".git" -or $r.StartsWith(".git/")) { return "git metadata" }
-    if ($r -eq ".gitignore" -or $r -eq "LICENSE" -or $r -eq "README.md") { return "root docs" }
+    if ($r -eq ".gitignore") { return "git metadata" }
     if ($r -eq "createzip" -or $r.StartsWith("createzip/")) { return "zip tooling/output" }
     if ($r -eq "releases_zips" -or $r.StartsWith("releases_zips/")) { return "release output" }
     if ($r -eq "QuPath-Course.zip") { return "old release zip" }
@@ -109,6 +116,20 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 Write-Host "[INFO] Repository : $repoRoot"
 Write-Host "[INFO] Updating zip: $ZipPath"
+
+$manifestScript = Join-Path $repoRoot "tools\BuildManifest.ps1"
+if (Test-Path -LiteralPath $manifestScript -PathType Leaf) {
+    if ($DryRun) {
+        Write-Host "[DRYRUN] Manifest refresh skipped."
+    } else {
+        Write-Host "[INFO] Refreshing manifest..."
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $manifestScript
+        if ($LASTEXITCODE -ne 0) {
+            throw "Manifest generation failed with exit code $LASTEXITCODE"
+        }
+    }
+}
+
 Write-Host "[INFO] Collecting current files..."
 
 $sourceByEntry = @{}

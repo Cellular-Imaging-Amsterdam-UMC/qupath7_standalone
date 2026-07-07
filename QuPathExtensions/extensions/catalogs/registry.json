@@ -9,7 +9,7 @@
       "extensions": [
         {
           "name": "QuPath InstanSeg extension",
-          "installedVersion": "v0.1.6",
+          "installedVersion": "v0.1.7",
           "optionalDependenciesInstalled": false
         },
         {

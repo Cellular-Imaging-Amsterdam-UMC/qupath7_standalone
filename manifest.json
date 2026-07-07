@@ -1,0 +1,1377 @@
+﻿{
+    "schemaVersion":  1,
+    "generatedAt":  "2026-07-07T07:40:59.3711657Z",
+    "platform":  "windows",
+    "qupath":  {
+                   "version":  "0.7.0",
+                   "executablePresent":  true
+               },
+    "git":  {
+                "commit":  "a1723c885b31746fd6c358ff0789d047e4f0874b"
+            },
+    "extensions":  {
+                       "catalog":  [
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath InstanSeg extension",
+                                           "installedVersion":  "v0.1.7",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath OMERO extension",
+                                           "installedVersion":  "v0.2.4",
+                                           "optionalDependenciesInstalled":  true
+                                       },
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath Snapshots extension",
+                                           "installedVersion":  "v0.1.0",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath StarDist extension",
+                                           "installedVersion":  "v0.6.0",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath Align extension",
+                                           "installedVersion":  "v0.5.0",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath catalog",
+                                           "name":  "QuPath Stitching extension",
+                                           "installedVersion":  "v0.2.1",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath-BIOP catalog",
+                                           "name":  "QuPath Warpy extension",
+                                           "installedVersion":  "v0.5.0",
+                                           "optionalDependenciesInstalled":  false
+                                       },
+                                       {
+                                           "catalog":  "QuPath-BIOP catalog",
+                                           "name":  "QuPath ABBA extension",
+                                           "installedVersion":  "v0.5.0",
+                                           "optionalDependenciesInstalled":  false
+                                       }
+                                   ],
+                       "jars":  [
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Align extension/v0.5.0/javadocs-dependencies/qupath-extension-align-0.5.0-javadoc.jar",
+                                        "bytes":  110184,
+                                        "sha256":  "d56c1db385eece22d6e7eb6ef0c5761399ffd75def7a90eb4eb5ce4e0397d90d"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Align extension/v0.5.0/main-jar/qupath-extension-align-0.5.0.jar",
+                                        "bytes":  49399,
+                                        "sha256":  "a1e7e3b7dd72ec5249d93725167f762e705c31e36d2247c7b6ef1da01c7a8a7a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath InstanSeg extension/v0.1.7/javadocs-dependencies/qupath-extension-instanseg-0.1.7-javadoc.jar",
+                                        "bytes":  154681,
+                                        "sha256":  "85098fe96a750e15e55fa17a5acfa53dfbaf3f20606d2d319d53099e39225786"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath InstanSeg extension/v0.1.7/main-jar/qupath-extension-instanseg-0.1.7.jar",
+                                        "bytes":  118833,
+                                        "sha256":  "6a03786ad9cfd4ca8391793129b57a53164c07f90ac38960b329a3a7af333ade"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/javadocs-dependencies/qupath-extension-omero-0.2.4-javadoc.jar",
+                                        "bytes":  881619,
+                                        "sha256":  "5bc87b6b9dba57b7867e442bba46df250144a19f8d3f327c6dca455514a347f9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/main-jar/qupath-extension-omero-0.2.4.jar",
+                                        "bytes":  548520,
+                                        "sha256":  "b54daa0d27d710941c3a72d5a9c23ba5f902530762b61ade542bd35e22619ef3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/accessors-smart.jar",
+                                        "bytes":  29489,
+                                        "sha256":  "ef5103429f101f7e3ff62f3a182342720439eaea43d2eed3119bba770bb202a9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/activation.jar",
+                                        "bytes":  69409,
+                                        "sha256":  "ae475120e9fcd99b4b00b38329bd61cdc5eb754eee03fe66c01f50e137724f99"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/aggdesigner-algorithm.jar",
+                                        "bytes":  48509,
+                                        "sha256":  "9c06b3af57653eaf004231818cc8e91569d832d0b24ae1a8600daf023c050bfb"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/aircompressor.jar",
+                                        "bytes":  254937,
+                                        "sha256":  "fdbef3137a28f63bb0cb93487803080ede746a4ec3d421e36c6f0c305c35e5e4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/antlr.jar",
+                                        "bytes":  443432,
+                                        "sha256":  "df74f330d36526ff9e717731fd855152fcff51618f0b5785d0049022f89d568b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/aopalliance.jar",
+                                        "bytes":  4467,
+                                        "sha256":  "0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/apiguardian-api.jar",
+                                        "bytes":  6806,
+                                        "sha256":  "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/asm.jar",
+                                        "bytes":  121790,
+                                        "sha256":  "cda4de455fab48ff0bcb7c48b4639447d4de859a7afc30a094a986f0936beba2"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/avatica-core.jar",
+                                        "bytes":  1278202,
+                                        "sha256":  "9e138b51f28da396fec4e29574f05d60c8ea56551c2a6213fdb90f269e63ed7f"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/avatica-metrics.jar",
+                                        "bytes":  15681,
+                                        "sha256":  "96a3ff3def22702c9c231256c55d1f57219ba356c02656191f04036d33932318"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/base.jar",
+                                        "bytes":  212796,
+                                        "sha256":  "c73d01ffb427e5b7008003b4eaf9303c1febd883100bf81752ba71f41c701148"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-anim.jar",
+                                        "bytes":  486122,
+                                        "sha256":  "9b3f6f8c84c0efd88174012a8fbac4427697e5854aef194d57c5f0910c15280a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-awt-util.jar",
+                                        "bytes":  424545,
+                                        "sha256":  "c9ac9ed24e0b20984e7c65ce2fbe4915003c67f9ae96177bc32bef901b557a9a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-bridge.jar",
+                                        "bytes":  705148,
+                                        "sha256":  "9ae79c592efbab0804923de85363d524a2cb36ebdc1f27faeec10c1907427e26"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-codec.jar",
+                                        "bytes":  112428,
+                                        "sha256":  "b269b8ce120c49fb0560ec1675fc5d39cb062b536b0d87219290a76c3d98f0a7"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-constants.jar",
+                                        "bytes":  8553,
+                                        "sha256":  "e1d42c4da56dd8b7a3a794285fe3ed05f932d0a2b5ce3face198f02cc501331f"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-css.jar",
+                                        "bytes":  330795,
+                                        "sha256":  "c66afd6ac61d630e62e859db03670fa7a4f7241daaee29b531614e6900b9c6a9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-dom.jar",
+                                        "bytes":  184144,
+                                        "sha256":  "1dabf83687b2ec5a4ccd4a55e3520f7cd8863a4c23ba7f5e54ef3f882819997a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-ext.jar",
+                                        "bytes":  10357,
+                                        "sha256":  "e6264faa65d00d187eed932dff96e40da80e17fea66a1d92af4776ddb7811256"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-gvt.jar",
+                                        "bytes":  192194,
+                                        "sha256":  "c8b1ea700d1c26dffe3a08a543efcaadc5fb77d5949e6a9a300c5e35c289c915"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-i18n.jar",
+                                        "bytes":  11541,
+                                        "sha256":  "eb95e07c29feb276cf91aca9cf5362b43fe17601395aab5d8a6147a6d0859716"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-parser.jar",
+                                        "bytes":  76925,
+                                        "sha256":  "602e331c1c79de4a04525d75266dadbaf969524841155105d31ad54a7731de20"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-script.jar",
+                                        "bytes":  24758,
+                                        "sha256":  "1aacf6445f85d1e029c5691d55505ca1ba140414cba2c9620d7f82fc6aee55f3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-shared-resources.jar",
+                                        "bytes":  6685,
+                                        "sha256":  "e2dad47cfeff5c7d686e97787996accf85a5b19f602acb30b83fce9c247deecd"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-svg-dom.jar",
+                                        "bytes":  230611,
+                                        "sha256":  "f5cc6730ce1b6c552e9ccc0c41b4e4c233cc6260b6c3a10038ad41ea21364c2a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-svggen.jar",
+                                        "bytes":  227569,
+                                        "sha256":  "6bf89ede81483da574b25d8645e512e030965e8fbe5605e2938bccaa87ebb6a6"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-transcoder.jar",
+                                        "bytes":  129356,
+                                        "sha256":  "12045f8e21d6c7fd2a729f42317207233f8e3446f3a2f6ea1171000864972274"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-util.jar",
+                                        "bytes":  127350,
+                                        "sha256":  "3f1389bbdbed3c4659a58a50ce12166fd31e3d066994dd63b5144d9245fd3db6"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/batik-xml.jar",
+                                        "bytes":  33966,
+                                        "sha256":  "9b9364f7dec75c41c4a611596bd4dcbf08b51b753b6726573b542998addec6a5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/btm.jar",
+                                        "bytes":  367493,
+                                        "sha256":  "5ed60f08fe58b2e6117c985538a17b217962958acc946fe19c60eb4105115cb5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/calcite-core.jar",
+                                        "bytes":  7754733,
+                                        "sha256":  "0013447d7e864c4ffbe825b1ccee55083fc13b8506621871567cf1e6a6bfbef0"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/calcite-linq4j.jar",
+                                        "bytes":  508268,
+                                        "sha256":  "5cf883fc78fe25a22461470d61d79589e0230ba45a1e72826aae2f8771135a89"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/cdm-core.jar",
+                                        "bytes":  4289635,
+                                        "sha256":  "4bb5af83727fe54ebe864cfec73bbeee3306debb158c7747d5750df88518c273"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/checker-qual.jar",
+                                        "bytes":  223979,
+                                        "sha256":  "e316255bbfcd9fe50d165314b85abb2b33cb2a66a93c491db648e498a82c2de1"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-beanutils.jar",
+                                        "bytes":  246174,
+                                        "sha256":  "c058e39c7c64203d3a448f3adb588cb03d6378ed808485618f26e137f29dae73"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-codec.jar",
+                                        "bytes":  344339,
+                                        "sha256":  "61f7a3079e92b9fdd605238d0295af5fd11ac411a0a0af48deace1f6c5ffa072"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-collections.jar",
+                                        "bytes":  588337,
+                                        "sha256":  "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-collections4.jar",
+                                        "bytes":  751238,
+                                        "sha256":  "b1fe8b5968b57d8465425357ed2d9dc695504518bed2df5b565c4b8e68c1c8a5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-compiler.jar",
+                                        "bytes":  173752,
+                                        "sha256":  "d988a3ebc17188e9a1a3efadd8e958b90eb995c4fcc077292a5dfe5fe1109d25"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-dbcp2.jar",
+                                        "bytes":  205318,
+                                        "sha256":  "4af3d49ea0aae838d330cbc969a94ff2fa768e3b637effb8e80a21672dd49bf4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-io.jar",
+                                        "bytes":  214788,
+                                        "sha256":  "f877d304660ac2a142f3865badfc971dec7ed73c747c7f8d5d2f5139ca736513"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-lang.jar",
+                                        "bytes":  261809,
+                                        "sha256":  "2c73b940c91250bc98346926270f13a6a10bb6e29d2c9316a70d134e382c873e"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-lang3.jar",
+                                        "bytes":  702952,
+                                        "sha256":  "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-logging.jar",
+                                        "bytes":  70816,
+                                        "sha256":  "66d3c980470b99b0c511dad3dfc0ae7b265ec1fb144e96bc0253a8a175fd34d9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-math.jar",
+                                        "bytes":  338488,
+                                        "sha256":  "429ad6e1a650bc924a3e26fafc8ef703147375d8dd6d02b710c655071cc82270"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-math3.jar",
+                                        "bytes":  2213560,
+                                        "sha256":  "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/commons-pool2.jar",
+                                        "bytes":  130324,
+                                        "sha256":  "e2d6f4084f8a180de66c7700343fe8ad3a0aa84f2cb0561edb417fe1fd41aa15"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/dom4j.jar",
+                                        "bytes":  324655,
+                                        "sha256":  "235a9167a8a199be04b5326d92927ca0adeb90d11f69fe2e821b34ce8433b591"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ehcache.jar",
+                                        "bytes":  11530785,
+                                        "sha256":  "43cdfeecb986364c55a840eff0a9242e5b3e6f69d89bd0d1db2d89ad2db33509"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/error_prone_annotations.jar",
+                                        "bytes":  16017,
+                                        "sha256":  "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/failureaccess.jar",
+                                        "bytes":  4617,
+                                        "sha256":  "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/filters.jar",
+                                        "bytes":  340318,
+                                        "sha256":  "be6a1d54ebb043495e31e25e72b440f69156a5624cdd7e1c55c47e30d4fae308"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/fontbox.jar",
+                                        "bytes":  1483772,
+                                        "sha256":  "a6fab3b2ad256564e10224d7c2c0d4977fcfd5cd566a659f429e9c3793720e12"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/formats-api.jar",
+                                        "bytes":  148486,
+                                        "sha256":  "2388d0103696cfd012cf638f25a6c61555e4ca9e22f3c1b3e0eab0dda73f9068"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/formats-bsd.jar",
+                                        "bytes":  932354,
+                                        "sha256":  "6d3e30d21207f682d9d382d4f22eed43d07490f93db396ad5b73d4a9e520ee70"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/formats-gpl.jar",
+                                        "bytes":  1569736,
+                                        "sha256":  "b96311e73501fc31c96263575a3c9b7c4df19d5553084da1477a4e01450cb23c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/glacier2.jar",
+                                        "bytes":  175693,
+                                        "sha256":  "7a48b35b6ff62a5db3a7be09afa8e78891216d1b568022c6f38663a1be2548fe"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/google-http-client.jar",
+                                        "bytes":  286717,
+                                        "sha256":  "345958d00cbfa69c3e93b356872abdd3ad03e9e4204b7229ccef258dd3921d4a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/google-http-client-xml.jar",
+                                        "bytes":  28056,
+                                        "sha256":  "3749fb028a7b7b15e3806686e02a18b4da0f04d51693bd8743aa849e5b9b6474"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/guava.jar",
+                                        "bytes":  3037368,
+                                        "sha256":  "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hamcrest-core.jar",
+                                        "bytes":  45024,
+                                        "sha256":  "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hibernate-commons-annotations.jar",
+                                        "bytes":  71283,
+                                        "sha256":  "b9abf4d76da72dc06a24399ebd9e55a7ab2e58d53ca766e7fd562c32fde45464"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hibernate-core.jar",
+                                        "bytes":  3123360,
+                                        "sha256":  "99abcfa253d24c2c3ee3c146927dc72afdc21e84b658b2632dc685ed1ff3094f"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hibernate-jpa-2.0-api.jar",
+                                        "bytes":  102661,
+                                        "sha256":  "bacfb6460317d421aa2906d9e63c293b69dc1a5dac480d0f6416df50796a4bb3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hibernate-search.jar",
+                                        "bytes":  664834,
+                                        "sha256":  "3ea5d58fc7c6a16d58fd0e81ea7da1e6ae53e6122f56d4eab5f30ff38c0d3e1c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/hibernate-search-analyzers.jar",
+                                        "bytes":  2691,
+                                        "sha256":  "5a7d4375dd2fb891cc5e876f17d08bed55a5451d6bb8e52fbb2872a11a03ed92"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpclient.jar",
+                                        "bytes":  767140,
+                                        "sha256":  "c03f813195e7a80e3608d0ddd8da80b21696a4c92a6a2298865bf149071551c7"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpclient5.jar",
+                                        "bytes":  797934,
+                                        "sha256":  "28c759254f4e35319e078bb6ffea75676608dc12cb243b24fb3c8732522977fe"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpcore.jar",
+                                        "bytes":  326356,
+                                        "sha256":  "78ba1096561957db1b55200a159b648876430342d15d461277e62360da19f6fd"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpcore5.jar",
+                                        "bytes":  850808,
+                                        "sha256":  "f2bf2f2c7772169c9e30699719667ad30f9b46c4e9d7841907deb2d12d9923fe"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpcore5-h2.jar",
+                                        "bytes":  232137,
+                                        "sha256":  "d0e78ba15aa8ebe77982b660ac4b09a95d6e035dbdbea762577dc1c8e2935807"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpmime.jar",
+                                        "bytes":  41794,
+                                        "sha256":  "0b2b1102c18d3c7e05a77214b9b7501a6f6056174ae5604e0e256776eda7553e"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/httpservices.jar",
+                                        "bytes":  80375,
+                                        "sha256":  "2a8130e5b261adcfea052f02f84dd737b7d53dc3f497982535c8dbfbe801ea07"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ice.jar",
+                                        "bytes":  1094019,
+                                        "sha256":  "cf5aebfd4c32b91e4133762d560583b31bc69a8f653059762c39fc2ec25841b3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/icegrid.jar",
+                                        "bytes":  573680,
+                                        "sha256":  "5e7b264c7ffb1a611474bb39ef6cb2b2c32473537b5d5a9686a670f517dbf681"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/icestorm.jar",
+                                        "bytes":  87380,
+                                        "sha256":  "5a7f53fcd9fd00e160758d2868523c68dee2206edec70b12b8bb929836675a60"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ini4j.jar",
+                                        "bytes":  74471,
+                                        "sha256":  "f3a6c0a50f6208104db78dae19ccb01b3fe8bc0352556021bf3e5104b35f2060"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/j2objc-annotations.jar",
+                                        "bytes":  9301,
+                                        "sha256":  "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jackson-annotations.jar",
+                                        "bytes":  75564,
+                                        "sha256":  "91adcd3dcf5fd9a16499934e7536a23d456692a0093e3d4fd52f138c3936348c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jackson-core.jar",
+                                        "bytes":  542635,
+                                        "sha256":  "5b483f68fa9dd6aa37da37d1f79dd5c4b9464238f4f0660a242cb6b5c724950c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jackson-databind.jar",
+                                        "bytes":  1619579,
+                                        "sha256":  "00c5a5d5ae71ac8e8d5b8da606841e2251c806355939cb5d51c4cdc6b644a0dc"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jackson-dataformat-yaml.jar",
+                                        "bytes":  54629,
+                                        "sha256":  "691a0a605de15ea610180317331957fe6f7e91f45471ee45cbf9832d74291c31"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/janino.jar",
+                                        "bytes":  958840,
+                                        "sha256":  "7df88d90aa165ab48bdebea425fa009eeef04918c82e98cdbea5e747e114508d"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/java-getopt.jar",
+                                        "bytes":  59788,
+                                        "sha256":  "f09dc6369ffc4fe4362cbd49b6ac6c4a7471375ac5d884c71b0a625a889c38c4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/java-image-scaling.jar",
+                                        "bytes":  43656,
+                                        "sha256":  "fabd02916eed5cd1cd5881d94970ea3c74e140b4c21acc6b640ddf3ed1472b95"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/javassist.jar",
+                                        "bytes":  780265,
+                                        "sha256":  "5d49abd02997134f80041645e9668e1ff97afd69d2c2c55ae9fbd40dc073f97b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/javax.activation.jar",
+                                        "bytes":  78030,
+                                        "sha256":  "993302b16cd7056f21e779cc577d175a810bb4900ef73cd8fbf2b50f928ba9ce"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/javax.mail.jar",
+                                        "bytes":  659031,
+                                        "sha256":  "45b515e7104944c09e45b9c7bb1ce5dff640486374852dd2b2e80cc3752dfa11"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jblosc.jar",
+                                        "bytes":  11008,
+                                        "sha256":  "dc2a694beab39f17283c0d2efa5277f67b3a2ccb0c96ed6ae5a0f4b820802aa5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jgoodies-common.jar",
+                                        "bytes":  33832,
+                                        "sha256":  "a17480c628e17dbe5fc1f5d866fa5db038a8b52359072c6076debeb07eef8bc9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jgoodies-forms.jar",
+                                        "bytes":  117714,
+                                        "sha256":  "8b45de231624622f1889c18167f2a67c3ad793daa169cac38c817a91a5f45ce4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jhdf5.jar",
+                                        "bytes":  8467645,
+                                        "sha256":  "0c20636d3388ebaa3c941f6a2c867fc0420ebbc2a5768c14f008f87069e6cecc"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jna.jar",
+                                        "bytes":  1137286,
+                                        "sha256":  "1f38af54e06c6e6f6dbf39ba2c052b952dea5dddb4871127b34639ddeb11bdbe"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/joda-time.jar",
+                                        "bytes":  638434,
+                                        "sha256":  "385282b005818cfaccdbe8bd2429811e7e641782f2b88932a6b8ff51d668f616"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/json.jar",
+                                        "bytes":  74702,
+                                        "sha256":  "0f18192df289114e17aa1a0d0a7f8372cc9f5c7e4f7e39adcf8906fe714fa7d3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/json-path.jar",
+                                        "bytes":  271159,
+                                        "sha256":  "de82f0e4602eea0187df36779ae8cfc1653b6d920125674af4d365d0bca59508"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/json-simple.jar",
+                                        "bytes":  23931,
+                                        "sha256":  "4e69696892b88b41c55d49ab2fdcc21eead92bf54acc588c0050596c3b75199c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/json-smart.jar",
+                                        "bytes":  119227,
+                                        "sha256":  "28c17ed16ac22e6845743fd1e84321edf5d7735fc216e44ee269d106bf3d8146"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jta.jar",
+                                        "bytes":  15071,
+                                        "sha256":  "b8ec163b4a47bad16f9a0b7d03c3210c6b0a29216d768031073ac20817c0ba50"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jts-core.jar",
+                                        "bytes":  1103721,
+                                        "sha256":  "dbb8644cf324123d06c27aa982f570811e10b4cb1f2aef893b00de237d33efc0"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jts-io-common.jar",
+                                        "bytes":  38657,
+                                        "sha256":  "e0f0c62024d4282f5f905de1abd2cc96f975a51d9e8d98254234fa14b16bbe9b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/junit.jar",
+                                        "bytes":  314932,
+                                        "sha256":  "59721f0805e223d84b90677887d9ff567dc534d7c502ca903c0c2b17f05c116a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jxrlib-all.jar",
+                                        "bytes":  508170,
+                                        "sha256":  "c5677ff87125def275cc996c982682a917dbef5a3bf0aa614a2081c68769a346"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/jzarr.jar",
+                                        "bytes":  75515,
+                                        "sha256":  "cb4bde473a7e90e5be7d01235eb4d559505e0805e15997630cc95a81b17e28f3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/kryo.jar",
+                                        "bytes":  370828,
+                                        "sha256":  "0977fd9a3fe45b54f351de152e6a454a7dc0304e128080ef11c2d052d4c9edb5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/listenablefuture.jar",
+                                        "bytes":  2199,
+                                        "sha256":  "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/logback-classic.jar",
+                                        "bytes":  274469,
+                                        "sha256":  "3f63cbc593b91670f75890ab256aa47c123a9b125185939a272c720ca1417c2c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/logback-core.jar",
+                                        "bytes":  571946,
+                                        "sha256":  "f153c7d582ad19219c906dd728df335232790663f5b3d2db187ac83d9e5a3b8b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-analyzers.jar",
+                                        "bytes":  497539,
+                                        "sha256":  "4ed9e4fe767157de9d9409ad5240866c63067c564cc816816dc8bdd1ef2d4923"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-core.jar",
+                                        "bytes":  1196436,
+                                        "sha256":  "b72d617511051cbafe947833b4b4527e8f8617c454f3713f673d74adc29f7942"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-highlighter.jar",
+                                        "bytes":  81116,
+                                        "sha256":  "b7625859e59a9710280b824b63e7927af30431a60ad8a37d46fbe146c07ca1b8"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-memory.jar",
+                                        "bytes":  29211,
+                                        "sha256":  "e12625df29cb90c14f63305283ca454aabad3f7fff41fae0f5a0c9cbe7781d02"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-misc.jar",
+                                        "bytes":  53925,
+                                        "sha256":  "a3fbfc764cfc43e3e2da770b9eb8badf74ec20fb313b09b505f6d7ff17b8127f"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-smartcn.jar",
+                                        "bytes":  3592133,
+                                        "sha256":  "24b25853fa4a4863f72096d3a44727bfb2fdada6bf3ef89ce7a4edb3d9bc0670"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-spatial.jar",
+                                        "bytes":  56937,
+                                        "sha256":  "cec17a32a174ecc3eccd8e90b3ea036fe5b27d5d475d64d3f8a9b5db5e2f5d0a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-spellchecker.jar",
+                                        "bytes":  26079,
+                                        "sha256":  "921aa62f7e45d563f7f69b4eeb4f2e926deb9e276fa5d1788657ed037c48f7c9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/lucene-stempel.jar",
+                                        "bytes":  509421,
+                                        "sha256":  "151f33ab653e98e9e75ea73d4683eff8d5265a1824d218ab9cddd34e7b5aaa4b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/memory.jar",
+                                        "bytes":  30383,
+                                        "sha256":  "c7d22ca0298753de7a5c85edc9b926892936e978595fe44375159b8ada15fdfc"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metadata-extractor.jar",
+                                        "bytes":  732543,
+                                        "sha256":  "4789361fd0638bdb241554b7a0ccae205ed239697e2b70fa9cadaded6984b565"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metakit.jar",
+                                        "bytes":  13838,
+                                        "sha256":  "74070aa42e2144a717f6f9942b62a91858c0af39e0d639de4c4251c5c89cfc1a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metrics-core.jar",
+                                        "bytes":  85448,
+                                        "sha256":  "9e819c6f4d5f446e00cb05b08d0127226683b725a94d161288aea870c1bd2f63"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metrics-graphite.jar",
+                                        "bytes":  9852,
+                                        "sha256":  "022e153f168cec4d013f3245f1040b52376fbb004fdf5425d92b30902377bfd7"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metrics-jvm.jar",
+                                        "bytes":  30865,
+                                        "sha256":  "3037359ca538d98c5a7bcf070f98a9b9023379853276826b4902d64bc358911a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/metrics-logback.jar",
+                                        "bytes":  3952,
+                                        "sha256":  "5ed2a1cc08259a67fb4db1b0a49a38ac82d9bd732d089bb6d68640f5630b495b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/minio.jar",
+                                        "bytes":  127821,
+                                        "sha256":  "5932993ea00702ae8baf0b54f6e068a81005467acf9223611006f75baa143dd1"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/minlog.jar",
+                                        "bytes":  5923,
+                                        "sha256":  "5d4d632cfbebfe0a7644501cc303570b691406181bee65e9916b921c767d7c72"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/native-lib-loader.jar",
+                                        "bytes":  20592,
+                                        "sha256":  "f3dcb62bfdb76b13aa012b51fc61c29b761d653913f08273749765fa580c540c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/objenesis.jar",
+                                        "bytes":  49423,
+                                        "sha256":  "02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/okhttp.jar",
+                                        "bytes":  394987,
+                                        "sha256":  "f55abda036da75e1af45bd43b9dfa79b2a3d90905be9cb38687c6621597a8165"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/okio.jar",
+                                        "bytes":  81088,
+                                        "sha256":  "bfe7dfe483c37137966a1690f0c7d0b448ba217902c1fed202aaffdbba3291ae"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-codecs.jar",
+                                        "bytes":  93029,
+                                        "sha256":  "e537379bb646ad6bdf508757e2782529d25bb7b6d48b3716e4c53ca08bce2229"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-common.jar",
+                                        "bytes":  142309,
+                                        "sha256":  "00b79443f16e3f6ba5b53ebfb66d6e37ba52c8ea1f51470e0ab56c6afaf2678a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-jai.jar",
+                                        "bytes":  1049191,
+                                        "sha256":  "dddbc0f54ee298d2bd311ccdeaab50c77806622f249a21ec33d280f878a8bdb2"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-mdbtools.jar",
+                                        "bytes":  91855,
+                                        "sha256":  "fad80deb3662e23b7a1860ba2d8a84fcf68aff8df9ad371063a7b66c0f27e63b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-poi.jar",
+                                        "bytes":  949831,
+                                        "sha256":  "d749a4fe140399664de1d3dd762bd990aa8737c73db0f806cf552d35ffde4ecd"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-blitz.jar",
+                                        "bytes":  17045949,
+                                        "sha256":  "1e7aaa47f8df92481ad8511213024481c8f6c456dc824a0b26c2fe1e9d3864ce"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-common.jar",
+                                        "bytes":  112296,
+                                        "sha256":  "5ef3c5c9de64e39fb273dc075ba7f0b5dea774f3a5eb81a4ff845f8d77846306"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-gateway.jar",
+                                        "bytes":  317143,
+                                        "sha256":  "1704ccac42d977b9d6bc62185d535a3c32ed4a258fa17f40ac9b7423096571ee"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-model.jar",
+                                        "bytes":  1382299,
+                                        "sha256":  "7b203a1f7a7adf4a101e54dcc562ec1d996d3bf8511182058367304cc2474223"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-renderer.jar",
+                                        "bytes":  81701,
+                                        "sha256":  "f16babc5f86fe94af3120fb25fced3830aae2920628538d9942ddbc8e2dfb624"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-romio.jar",
+                                        "bytes":  80210,
+                                        "sha256":  "4a988ad3af290129b2f13665857a911672cb02cb7240f47b951d145c45040354"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/omero-server.jar",
+                                        "bytes":  1200943,
+                                        "sha256":  "0e990f098e21cdc2cf9441ca04b7ff7ea31599d6919890f1ecdcfdd505725abd"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/ome-xml.jar",
+                                        "bytes":  653571,
+                                        "sha256":  "a467fef43aa4997d07ce2e586ab71f49c5fb470282e6fce539b32b0bd576c1e1"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/OMEZarrReader.jar",
+                                        "bytes":  25870,
+                                        "sha256":  "2a35a059f8df69347fb2a889566b71b37cef934f5380714af66c361791b4d6cb"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/pdfbox.jar",
+                                        "bytes":  2485070,
+                                        "sha256":  "8deec6288a6d0866f2794ae2c1924459f1b70234f04ac223ff9a773e317f5816"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/perf4j.jar",
+                                        "bytes":  123598,
+                                        "sha256":  "74f3cd5a0ea1cf3c150a8cfe7f76f844babbab16630ab731b805543827b83841"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/postgresql.jar",
+                                        "bytes":  1007655,
+                                        "sha256":  "4c5d4528527354b2e594f458f0807e710f4d5683491179d2580f3d5ae5e7477c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/proj4j.jar",
+                                        "bytes":  256854,
+                                        "sha256":  "e6fb89b55a6466aff5cc8497079e9d08c160122f4b433e8061acc37f81d7f802"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/protobuf-java.jar",
+                                        "bytes":  1671409,
+                                        "sha256":  "1b78b4a76a71512debfdff8f8fc5aef6bfd459f65758fecf7aff245e6e6301e4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/quartz.jar",
+                                        "bytes":  625970,
+                                        "sha256":  "a19ca5ac2e0fdbe3d9463ead76735ad18123c2077814b9d1cd1a715ef779d37a"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/re2j.jar",
+                                        "bytes":  120871,
+                                        "sha256":  "d8040fa1c54c1ce208199015b6e599ec2ef37b7780f8f55a8b4b4b4299bade19"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/reflectasm.jar",
+                                        "bytes":  72265,
+                                        "sha256":  "712b44da79a5b7f47a28cbfcb3d8ecfc872fae349c48aa4d3e38a5d69956afce"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/serializer.jar",
+                                        "bytes":  283536,
+                                        "sha256":  "5f6804bacdfdb3ccc52d2538536fab8986696d61559b081054a420c653806667"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/sketches-core.jar",
+                                        "bytes":  456917,
+                                        "sha256":  "672a7973eae372d9f6ad9dab5904292ab38a1be2b7445521a0d820a59f2ae13c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/slf4j-api.jar",
+                                        "bytes":  64579,
+                                        "sha256":  "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/snakeyaml.jar",
+                                        "bytes":  334803,
+                                        "sha256":  "880c9d896e4b74a06c549c15ca496450165d6909fa15d7e662bee8f6a66d7afa"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/solr-analysis-extras.jar",
+                                        "bytes":  33348,
+                                        "sha256":  "8ea79612908b5be7a7aa89e4ff2f79c4a30773ea7f7871adcfd4f11737ab87eb"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/solr-commons-csv.jar",
+                                        "bytes":  27361,
+                                        "sha256":  "d153b383d9de162bdd1b45da729943cc1dc779febe7fdc3dcfa751493068ad38"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/solr-core.jar",
+                                        "bytes":  1397018,
+                                        "sha256":  "bc371866b4d2ff1bf45a0bb3b0f5a432c707b566584311fc9a932fa66dfebc3b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/solr-solrj.jar",
+                                        "bytes":  272100,
+                                        "sha256":  "bf2477aceb0784f4d60e8c5175be359a01df3449bb68869e01a2063b7d58cae5"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/specification.jar",
+                                        "bytes":  629288,
+                                        "sha256":  "bdbf83b861fb39c4f13438deb337e12feeac245e2b0afa59a0c0eeaa7875c994"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-aop.jar",
+                                        "bytes":  379779,
+                                        "sha256":  "717129d1a0dc19f12c923eacbcf0d4efd45d33a326c6655c3279297afa30ee0b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-beans.jar",
+                                        "bytes":  764597,
+                                        "sha256":  "31575e38cbb0da38e88b166215d42b6024c6df08b29c21fa89361d15c533a741"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-context.jar",
+                                        "bytes":  1143768,
+                                        "sha256":  "27b5bab0d84670d21cbcaeec53bfa323031d1bbfc22b01afbe8f136b825309b0"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-context-support.jar",
+                                        "bytes":  187654,
+                                        "sha256":  "faa9572b16d8aa2a9009d58e8fd1a6b6bd33245e8c43f6fe3c5d6bb792f22886"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-core.jar",
+                                        "bytes":  1131329,
+                                        "sha256":  "94a64b38e9dfa22df3c67664aea08aed559110bed386a736cb02a01d0254b236"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-expression.jar",
+                                        "bytes":  275985,
+                                        "sha256":  "21f6d95c15e1b93675b958c69cd9309754c6909dd25c01f120a3934de7e37749"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-jdbc.jar",
+                                        "bytes":  431446,
+                                        "sha256":  "c783aaca56847eee84dc17f9388fdb40a5fd7cc0567fda9effe0125758055927"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-jms.jar",
+                                        "bytes":  290216,
+                                        "sha256":  "fd18328e9ea9e155b23d301f8f38bcb5ee30be420f1593895eedb9ec2b326c49"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-ldap-core.jar",
+                                        "bytes":  379834,
+                                        "sha256":  "7c1729c2bf908d4b109c288f0b6a9ac532dd813797f5e54e9d41f6e16f3e62da"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-messaging.jar",
+                                        "bytes":  389194,
+                                        "sha256":  "ccaff00fcab6426c51fe252b0b3daacfd880df5e65821187b8367eff8716c53d"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-orm.jar",
+                                        "bytes":  478520,
+                                        "sha256":  "143e21386c42fb03b7d0533a97a48e0cf1752fd5c85bccfc47c270cd5d4fcfd0"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-security-core.jar",
+                                        "bytes":  419631,
+                                        "sha256":  "0464c8027649bae80505ddb1c9502b073ebb192adb6cc5bad4042918b21825ff"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-security-ldap.jar",
+                                        "bytes":  113695,
+                                        "sha256":  "14fe8b93b4d3e3d6cfd84872eb9a06a22443c3db5cdacd9f3a5dbcb42bf4e27f"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/spring-tx.jar",
+                                        "bytes":  268565,
+                                        "sha256":  "33a63fb51250735c57bdeef7c3ec9ff33783e2e94346a6436927c509b6fc4afa"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/sqlite-jdbc.jar",
+                                        "bytes":  14317659,
+                                        "sha256":  "5c8609d2ca341deb8c6f71778974b5ba4995c7d32d7c7c89d9392a3e72c39291"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/subethasmtp.jar",
+                                        "bytes":  89913,
+                                        "sha256":  "5196a0da2c5a33d1a04e88fc7a9cc109501bc265b5bac8edd9984a1885070ad4"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/turbojpeg.jar",
+                                        "bytes":  1296285,
+                                        "sha256":  "409855309ae4e69e3fdf6b46de4db24c62f09220db220705c6cdf63c81579522"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/uzaygezen-core.jar",
+                                        "bytes":  121893,
+                                        "sha256":  "29aabe951d220f03b3789332f9f455ca2eba953c91ecef8aa06f76f458cedc4e"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xalan.jar",
+                                        "bytes":  3455761,
+                                        "sha256":  "febd48bb133a96c447282213951a6b74ea7fb45c0d896121296c014316bda6b0"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xercesImpl.jar",
+                                        "bytes":  1446149,
+                                        "sha256":  "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xml-apis.jar",
+                                        "bytes":  220536,
+                                        "sha256":  "a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xml-apis-ext.jar",
+                                        "bytes":  85686,
+                                        "sha256":  "d0b4887dc34d57de49074a58affad439a013d0baffa1a8034f8ef2a5ea191646"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xmlgraphics-commons.jar",
+                                        "bytes":  686441,
+                                        "sha256":  "1a37948ebfedab0cd292cfc5007e65c2fa16a701b94c206152720d3a738561bc"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xmpcore.jar",
+                                        "bytes":  142953,
+                                        "sha256":  "8f7033c579b99fa0d9d6ddcb9448875b5e4b577c350002278ce46997d678b737"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/v0.2.4/optional-dependencies/OMERO.java-5.6.17-ice36/libs/xpp3.jar",
+                                        "bytes":  120069,
+                                        "sha256":  "0341395a481bb887803957145a6a37879853dd625e9244c2ea2509d9bb7531b9"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Snapshots extension/v0.1.0/javadocs-dependencies/qupath-extension-snapshots-0.1.0-javadoc.jar",
+                                        "bytes":  97616,
+                                        "sha256":  "b530e936b3233fd3a75076279c6cc915c48e0825bb4b0de0b8e04c41029dc731"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Snapshots extension/v0.1.0/main-jar/qupath-extension-snapshots-0.1.0.jar",
+                                        "bytes":  24177,
+                                        "sha256":  "ce78a4efeaef7d6301c3854c09b123fa187a32c39e8a15cbe37206960aa7c829"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath StarDist extension/v0.6.0/main-jar/qupath-extension-stardist-0.6.0.jar",
+                                        "bytes":  56885,
+                                        "sha256":  "8c8be80fc9169802a5ef58f7d73f8c0474f7dbbfd13709d24e18d3cc445ff73b"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Stitching extension/v0.2.1/javadocs-dependencies/qupath-extension-stitching-0.2.1-javadoc.jar",
+                                        "bytes":  4192595,
+                                        "sha256":  "a1e149b7ffc913ba18c2780084da0befba48251e077ab3841ed98f37bbf9f517"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath Stitching extension/v0.2.1/main-jar/qupath-extension-stitching-0.2.1.jar",
+                                        "bytes":  36628,
+                                        "sha256":  "9eef0ed06c151f66dd3271b70671ddcd9ac11ca39cdc3559b0d62cba9e12ed40"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath-BIOP catalog/QuPath ABBA extension/v0.5.0/main-jar/qupath-extension-abba-0.5.0.jar",
+                                        "bytes":  43148,
+                                        "sha256":  "0e27fc8486bfb20b917c787c4bd5d8463aefd4f3ec0bf5bb160436af7a53b1d3"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/catalogs/QuPath-BIOP catalog/QuPath Warpy extension/v0.5.0/main-jar/qupath-extension-warpy-0.5.0.jar",
+                                        "bytes":  113594,
+                                        "sha256":  "e4bc1c636adbcfd6e6dafde32d615afa032d3c0a21458660b2de380a884f5cb8"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-extension-cellpose-0.12.1.jar",
+                                        "bytes":  78519,
+                                        "sha256":  "72f82f31aa2241caddbfbc6e119523737e28ff4248018fa6521d22d27b24c8be"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-extension-cideconvolve-0.2.2.jar",
+                                        "bytes":  87631,
+                                        "sha256":  "6e90f3c84e4fda5a2e834df284490db35f20f876110bf05918aa453b81b94840"
+                                    },
+                                    {
+                                        "path":  "QuPathExtensions/extensions/qupath-extension-spotiflow-0.4.1.jar",
+                                        "bytes":  49258,
+                                        "sha256":  "c2e5a274aac9d0fd0d1320bef533e5cad757926a5bf4adb5a29042800a4d68a7"
+                                    }
+                                ]
+                   },
+    "models":  [
+                   {
+                       "path":  "stardist_models",
+                       "fileCount":  5,
+                       "bytes":  22875537
+                   },
+                   {
+                       "path":  "cellpose_models",
+                       "fileCount":  17,
+                       "bytes":  345339968
+                   },
+                   {
+                       "path":  "instanseg_models",
+                       "fileCount":  25,
+                       "bytes":  55384435
+                   },
+                   {
+                       "path":  "spotiflow_models",
+                       "fileCount":  39,
+                       "bytes":  1825350105
+                   }
+               ],
+    "python":  {
+                   "executablePresent":  true,
+                   "packages":  {
+                                    "name":  [
+                                                 "absl-py",
+                                                 "aiobotocore",
+                                                 "aiohappyeyeballs",
+                                                 "aiohttp",
+                                                 "aioitertools",
+                                                 "aiosignal",
+                                                 "annotated-types",
+                                                 "attrs",
+                                                 "bioio",
+                                                 "bioio-base",
+                                                 "bioio-ome-tiff",
+                                                 "botocore",
+                                                 "cellpose",
+                                                 "certifi",
+                                                 "charset-normalizer",
+                                                 "ci-deconvolve",
+                                                 "click",
+                                                 "cloudpickle",
+                                                 "colorama",
+                                                 "ConfigArgParse",
+                                                 "contourpy",
+                                                 "crc32c",
+                                                 "crick",
+                                                 "csbdeep",
+                                                 "cycler",
+                                                 "dask",
+                                                 "Deprecated",
+                                                 "distributed",
+                                                 "donfig",
+                                                 "elementpath",
+                                                 "fastremap",
+                                                 "filelock",
+                                                 "fill_voids",
+                                                 "flexcache",
+                                                 "flexparser",
+                                                 "fonttools",
+                                                 "frozenlist",
+                                                 "fsspec",
+                                                 "gitdb",
+                                                 "GitPython",
+                                                 "grpcio",
+                                                 "h5py",
+                                                 "idna",
+                                                 "imagecodecs",
+                                                 "ImageIO",
+                                                 "Jinja2",
+                                                 "jmespath",
+                                                 "kerchunk",
+                                                 "kiwisolver",
+                                                 "lazy-loader",
+                                                 "lightning",
+                                                 "lightning-utilities",
+                                                 "llvmlite",
+                                                 "locket",
+                                                 "lxml",
+                                                 "Markdown",
+                                                 "MarkupSafe",
+                                                 "matplotlib",
+                                                 "mpmath",
+                                                 "msgpack",
+                                                 "multidict",
+                                                 "natsort",
+                                                 "networkx",
+                                                 "numba",
+                                                 "numcodecs",
+                                                 "numpy",
+                                                 "ome-types",
+                                                 "ome-zarr",
+                                                 "ome-zarr-models",
+                                                 "opencv-python-headless",
+                                                 "packaging",
+                                                 "pandas",
+                                                 "partd",
+                                                 "pillow",
+                                                 "Pint",
+                                                 "pip",
+                                                 "platformdirs",
+                                                 "propcache",
+                                                 "protobuf",
+                                                 "psutil",
+                                                 "pydantic",
+                                                 "pydantic_core",
+                                                 "pydantic-extra-types",
+                                                 "pydantic-zarr",
+                                                 "pydash",
+                                                 "Pygments",
+                                                 "pyparsing",
+                                                 "PyQt6",
+                                                 "PyQt6-Qt6",
+                                                 "PyQt6_sip",
+                                                 "pyqtgraph",
+                                                 "python-dateutil",
+                                                 "pytorch-lightning",
+                                                 "PyYAML",
+                                                 "QtPy",
+                                                 "rangehttpserver",
+                                                 "requests",
+                                                 "roifile",
+                                                 "s3fs",
+                                                 "scikit-image",
+                                                 "scipy",
+                                                 "semver",
+                                                 "sentry-sdk",
+                                                 "setuptools",
+                                                 "six",
+                                                 "smmap",
+                                                 "sortedcontainers",
+                                                 "spotiflow",
+                                                 "superqt",
+                                                 "sympy",
+                                                 "tblib",
+                                                 "tensorboard",
+                                                 "tensorboard-data-server",
+                                                 "tifffile",
+                                                 "toolz",
+                                                 "torch",
+                                                 "torchmetrics",
+                                                 "torchvision",
+                                                 "tornado",
+                                                 "tqdm",
+                                                 "typing_extensions",
+                                                 "typing-inspection",
+                                                 "tzdata",
+                                                 "ujson",
+                                                 "urllib3",
+                                                 "wandb",
+                                                 "Werkzeug",
+                                                 "wheel",
+                                                 "wrapt",
+                                                 "xarray",
+                                                 "xmlschema",
+                                                 "xsdata",
+                                                 "yarl",
+                                                 "zarr",
+                                                 "zict"
+                                             ],
+                                    "version":  [
+                                                    "2.4.0",
+                                                    "3.7.0",
+                                                    "2.7.1",
+                                                    "3.14.1",
+                                                    "0.13.0",
+                                                    "1.4.0",
+                                                    "0.7.0",
+                                                    "26.1.0",
+                                                    "3.2.0",
+                                                    "3.2.0",
+                                                    "1.4.0",
+                                                    "1.43.0",
+                                                    "3.1.1.3",
+                                                    "2026.6.17",
+                                                    "3.4.7",
+                                                    "0.2.1",
+                                                    "8.4.2",
+                                                    "3.1.2",
+                                                    "0.4.6",
+                                                    "1.7.5",
+                                                    "1.3.3",
+                                                    "2.8",
+                                                    "0.0.8",
+                                                    "0.8.2",
+                                                    "0.12.1",
+                                                    "2026.6.0",
+                                                    "1.3.1",
+                                                    "2026.6.0",
+                                                    "0.8.1.post1",
+                                                    "5.1.3",
+                                                    "1.20.0",
+                                                    "3.29.4",
+                                                    "2.1.2",
+                                                    "0.3",
+                                                    "0.4",
+                                                    "4.63.0",
+                                                    "1.8.0",
+                                                    "2026.6.0",
+                                                    "4.0.12",
+                                                    "3.1.50",
+                                                    "1.81.1",
+                                                    "3.16.0",
+                                                    "3.18",
+                                                    "2025.8.2",
+                                                    "2.37.3",
+                                                    "3.1.6",
+                                                    "1.1.0",
+                                                    "0.2.10",
+                                                    "1.5.0",
+                                                    "0.5",
+                                                    "2.6.5",
+                                                    "0.15.3",
+                                                    "0.48.0",
+                                                    "1.0.0",
+                                                    "6.1.1",
+                                                    "3.10.2",
+                                                    "3.0.3",
+                                                    "3.11.0",
+                                                    "1.3.0",
+                                                    "1.2.1",
+                                                    "6.7.1",
+                                                    "8.4.0",
+                                                    "3.6.1",
+                                                    "0.66.0",
+                                                    "0.16.5",
+                                                    "2.0.2",
+                                                    "0.6.3",
+                                                    "0.18.0",
+                                                    "1.7",
+                                                    "4.12.0.88",
+                                                    "26.0",
+                                                    "3.0.3",
+                                                    "1.4.2",
+                                                    "12.3.0",
+                                                    "0.25.3",
+                                                    "26.1.2",
+                                                    "4.10.0",
+                                                    "0.5.2",
+                                                    "7.35.1",
+                                                    "7.2.2",
+                                                    "2.12.5",
+                                                    "2.41.5",
+                                                    "2.11.1",
+                                                    "0.10.0",
+                                                    "8.0.6",
+                                                    "2.20.0",
+                                                    "3.3.2",
+                                                    "6.11.0",
+                                                    "6.11.1",
+                                                    "13.11.1",
+                                                    "0.14.0",
+                                                    "2.9.0.post0",
+                                                    "2.6.5",
+                                                    "6.0.3",
+                                                    "2.4.3",
+                                                    "1.4.0",
+                                                    "2.34.2",
+                                                    "2026.2.10",
+                                                    "2026.6.0",
+                                                    "0.25.2",
+                                                    "1.18.0",
+                                                    "3.0.4",
+                                                    "2.64.0",
+                                                    "81.0.0",
+                                                    "1.17.0",
+                                                    "5.0.3",
+                                                    "2.4.0",
+                                                    "0.6.5",
+                                                    "0.8.2",
+                                                    "1.14.0",
+                                                    "3.2.2",
+                                                    "2.21.0",
+                                                    "0.7.2",
+                                                    "2025.8.28",
+                                                    "1.1.0",
+                                                    "2.12.1+cu126",
+                                                    "1.9.0",
+                                                    "0.27.1+cu126",
+                                                    "6.5.7",
+                                                    "4.68.3",
+                                                    "4.16.0",
+                                                    "0.4.2",
+                                                    "2026.2",
+                                                    "5.13.0",
+                                                    "2.7.0",
+                                                    "0.28.0",
+                                                    "3.1.8",
+                                                    "0.47.0",
+                                                    "2.2.2",
+                                                    "2026.4.0",
+                                                    "4.3.2",
+                                                    "26.2",
+                                                    "1.24.2",
+                                                    "3.1.3",
+                                                    "3.0.0"
+                                                ]
+                                }
+               }
+}
