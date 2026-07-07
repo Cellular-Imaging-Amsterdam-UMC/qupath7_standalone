@@ -177,6 +177,8 @@ These locations are pre-wired by the launcher using environment variables so QuP
 - Extensions: Put .jar files under `QuPathExtensions\extensions\`
 - Scripts: Put custom scripts under `QuPathSharedScripts\`
 - Release zip: `createzip\createzip.ps1` refreshes `manifest.json` and includes root docs, diagnostics, tools, scripts, models, extensions, and the Python environment
+- Self-extracting release: `createzip\createsfx.ps1` builds `QuPath7-StandAlone_self_extracting_<timestamp>.exe`; when run, the user chooses a destination folder and the distro extracts as `QuPath7-StandAlone` inside it
+- SFX tooling: install 7-Zip with `7z.exe` and `7z.sfx`, or place both files under `tools\7zip`
 
 ## License and third‑party notices
 

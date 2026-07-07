@@ -10,6 +10,8 @@ QuPathExtensions/extensions/catalogs/QuPath catalog/QuPath OMERO extension/
 releases_zips/  
 QuPath-Course.zip
 createzip/*.zip
+createzip/*.7z
+createzip/*.exe
 createzip/output/
 
 # Local model caches and generated extension-test outputs
