@@ -55,6 +55,7 @@ Notes
 - The installer creates a portable, path-pinned environment under `PythonEnvs\qupathenv`.
 - CUDA package requirements live in `PythonEnvs\requirements-cuda.txt`.
 - CPU-only package requirements live in `PythonEnvs\requirements-cpu.txt`.
+- Both requirement files install `ci-deconvolve>=3.0.0` for CI-Deconvolve support.
 - `PythonEnvs\install.cmd` defaults to CUDA mode, equivalent to `PythonEnvs\install.cmd /cuda`.
 - On a non-NVIDIA machine, use `PythonEnvs\install.cmd /cpu`.
 - The provided prefs file (`QuPathPrefs/QuPathPlus.xml`) expects the Python executable at `PythonEnvs\qupathenv\python.exe` relative to this folder.
