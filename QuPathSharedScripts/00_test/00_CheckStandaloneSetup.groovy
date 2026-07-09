@@ -42,23 +42,32 @@ checkDir("QuPath scripts path", PathPrefs.scriptsPathProperty().get()?.toString(
 
 def extDir = new File(base, "QuPathExtensions/extensions")
 [
-    "qupath-extension-stardist-0.6.0.jar",
-    "qupath-extension-cellpose-0.12.1.jar",
-    "qupath-extension-instanseg-0.1.7.jar",
-    "qupath-extension-spotiflow-0.4.1.jar",
-    "qupath-extension-cideconvolve-0.2.2.jar"
-].each { name ->
-    def found = extDir.exists() && extDir.listFiles()?.any { it.name == name }
+    [label: "StarDist", matcher: { it == "qupath-extension-stardist-0.6.0.jar" }],
+    [label: "Cellpose", matcher: { it == "qupath-extension-cellpose-0.12.1.jar" }],
+    [label: "InstanSeg", matcher: { it == "qupath-extension-instanseg-0.1.7.jar" }],
+    [label: "Spotiflow", matcher: { it == "qupath-extension-spotiflow-0.4.1.jar" }],
+    [label: "CI-Deconvolve", matcher: { it ==~ /qupath-extension-cideconvolve-.*\.jar/ }]
+].each { ext ->
+    def foundName = null
+    def found = extDir.exists() && extDir.listFiles()?.any {
+        if (ext.matcher(it.name)) {
+            foundName = it.name
+            return true
+        }
+        return false
+    }
     if (!found) {
         def catalogDir = new File(extDir, "catalogs")
         if (catalogDir.exists()) {
             catalogDir.eachFileRecurse(groovy.io.FileType.FILES) { f ->
-                if (f.name == name)
+                if (!found && ext.matcher(f.name)) {
+                    foundName = f.name
                     found = true
+                }
             }
         }
     }
-    addRow("Extension ${name}", found, name)
+    addRow("Extension ${ext.label}", found, foundName ?: "not found")
 }
 
 rows.each { row ->

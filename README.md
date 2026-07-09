@@ -26,7 +26,7 @@ This repository contains a portable setup to run QuPath 0.7.0 with local StarDis
   - `QuPathPlus.xml` — presets paths (extensions, scripts, Python paths, etc.)
 - `QuPathExtensions/` — your user extensions folder (QuPath will look here)
   - `extensions/` — bundled/cached extension jars and catalog-managed installs
-- `QuPathSharedScripts/` — shared scripts the launcher points QuPath to, including setup checks and export utilities
+- `QuPathSharedScripts/` — shared workflow scripts the launcher points QuPath to; standard scripts are grouped by tool, and test/diagnostic helpers live under `QuPathSharedScripts/00_test/`
 - `stardist_models/` — local StarDist models folder
 - `cellpose_models/` — local Cellpose models folder
 - `instanseg_models/` — local InstanSeg model folders
