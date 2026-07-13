@@ -6,21 +6,13 @@ QuPath scripts path to this folder.
 ## Segmentation and training
 
 - `Cellpose/` contains the standard Cellpose run and training scripts.
-- `Export/` contains general export helpers for tiles, annotation masks, selected
-  regions, and rendered viewer snapshots.
-- `GeoJSON/` contains object export scripts for moving QuPath annotations,
-  detections, and cells into downstream tools.
-- `Multiomics/` contains notes linking to BIOP's complete multiomics QuPath
-  workflow for Comet Images.
-- `Objects/` contains reusable object conversion and spatial measurement
-  helpers.
-- `OMERO/` contains notes and links for OMERO-related scripts that should be run
-  through QuPath's OMERO extension or Fiji/ImageJ rather than directly copied
-  into this QuPath script folder.
 - `Stardist/` contains the standard StarDist nucleus detection script.
 - `Spotiflow/` contains the standard Spotiflow run and training scripts.
 - `LipidDetectionV4.groovy` is the lipid-detection workflow script and is kept
   at the root for quick access.
+- `11_Misc/` contains optional export, object utility, diagnostic, geometry, and
+  reference scripts that are useful but not part of the main segmentation
+  workflows.
 
 ## Test and utility scripts
 
