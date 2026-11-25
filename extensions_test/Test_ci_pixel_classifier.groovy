@@ -19,7 +19,8 @@ import qupath.lib.roi.ROIs
 
 def extensionDirectory = new File(System.getenv('QUPATH_BASE'), 'QuPathExtensions').canonicalFile
 def expectedJar = new File(extensionDirectory, 'extensions/qupath-ci-pixel-classifier-0.3.2.jar')
-assert expectedJar.isFile(): "CI Pixel Classifier JAR missing: ${expectedJar}"
+if (!expectedJar.isFile())
+    throw new FileNotFoundException("CI Pixel Classifier JAR missing: ${expectedJar}")
 PathPrefs.userPathProperty().set(extensionDirectory.absolutePath)
 
 def onFx = { Closure action ->
@@ -99,6 +100,9 @@ try {
     assert labels[raster.getSample(60, 145, 0)] == red: 'Expected the red class outside the training annotations'
     assert labels[raster.getSample(188, 145, 0)] == green: 'Expected the green class outside the training annotations'
     println 'CI Pixel Classifier smoke test passed: bundled JAR loaded, two classes trained, and predictions verified.'
+} catch (AssertionError failure) {
+    // Report a script failure to the QuPath CLI so diagnostics gets a nonzero exit code.
+    throw new IllegalStateException(failure.message, failure)
 } finally {
     Platform.exit()
 }
