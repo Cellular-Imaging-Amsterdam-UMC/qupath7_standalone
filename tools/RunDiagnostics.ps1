@@ -106,6 +106,7 @@ Test-NonEmptyDirectory "spotiflow_models\models\general" "Spotiflow general mode
 Write-Host ""
 Write-Host "---- Extension jars ----"
 Test-ExpectedJar "qupath-extension-stardist-0.6.0.jar" "StarDist"
+Test-ExpectedJar "qupath-ci-pixel-classifier-0.3.2.jar" "CI Pixel Classifier"
 Test-ExpectedJar "qupath-extension-cellpose-0.12.1.jar" "Cellpose"
 Test-ExpectedJar "qupath-extension-instanseg-0.1.7.jar" "InstanSeg"
 Test-ExpectedJar "qupath-extension-spotiflow-0.4.1.jar" "Spotiflow"
@@ -119,6 +120,8 @@ Test-ExpectedJar "qupath-extension-warpy-0.5.0.jar" "Warpy"
 
 Write-Host ""
 Write-Host "---- Smoke-test readiness ----"
+Test-RequiredPath "extensions_test\ci_pixel_classifier_test.cmd" "CI Pixel Classifier smoke-test launcher" | Out-Null
+Test-RequiredPath "extensions_test\Test_ci_pixel_classifier.groovy" "CI Pixel Classifier smoke-test script" | Out-Null
 Test-RequiredPath "extensions_test\extensions_test.cmd" "Segmentation smoke-test launcher" | Out-Null
 Test-RequiredPath "extensions_test\Test_segmentation_extensions.groovy" "Segmentation smoke-test script" | Out-Null
 Test-RequiredPath "extensions_test\cideconvolve_test.cmd" "CI-Deconvolve smoke-test launcher" | Out-Null
@@ -145,6 +148,7 @@ if ($Full) {
     Write-Host ""
     Write-Host "---- Full smoke tests ----"
     $tests = @(
+        "extensions_test\ci_pixel_classifier_test.cmd",
         "extensions_test\extensions_test.cmd",
         "extensions_test\cideconvolve_test.cmd"
     )

@@ -95,6 +95,14 @@ From the repository root:
 RunDiagnostics.cmd /quick
 ```
 
+`RunDiagnostics.cmd /full` also loads the bundled CI Pixel Classifier in QuPath,
+trains it on two synthetic color classes, and checks both predictions outside
+the training regions. Run `extensions_test\ci_pixel_classifier_test.cmd /nopause`
+to check just this extension.
+
+The bundled `qupath-ci-pixel-classifier-0.3.2.jar` and its GPL-3.0-or-later source
+are available from the [CI Pixel Classifier v0.3.2 release](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/tag/v0.3.2).
+
 Useful maintenance commands:
 
 ```powershell
