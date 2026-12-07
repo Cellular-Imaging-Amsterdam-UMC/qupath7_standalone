@@ -22,9 +22,6 @@ jobs:
           ref: c6197570fe71498ec6d4615f87aeb72d810a23aa
           path: qp-lessons
           persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
-        with:
-          python-version: '3.12'
       - name: Install official QuPath and the Spotiflow test model
         shell: pwsh
         run: |
@@ -46,7 +43,8 @@ jobs:
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          python -m pip install uv
+          $env:PATH = "$env:CONDA/condabin;$env:PATH"
+          where.exe conda
           cmd /d /c PythonEnvs\install.cmd /cpu
       - name: Run the lessons with JavaFX and CPU backends
         shell: pwsh

@@ -2,7 +2,6 @@ import java.awt.image.BufferedImage
 import java.util.concurrent.Callable
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
-import javax.script.ScriptEngineManager
 import javafx.animation.AnimationTimer
 import javafx.application.Platform
 import javafx.scene.control.Button
@@ -15,7 +14,7 @@ import javafx.stage.Window
 import qupath.lib.gui.QuPathGUI
 import qupath.lib.gui.prefs.PathPrefs
 import qupath.lib.gui.scripting.QPEx
-import qupath.lib.gui.scripting.languages.DefaultScriptLanguage
+import qupath.lib.gui.scripting.languages.GroovyLanguage
 import qupath.lib.images.ImageData
 import qupath.lib.images.servers.ImageServerProvider
 import qupath.lib.objects.PathObjects
@@ -56,7 +55,7 @@ def gui = startup.get(90, TimeUnit.SECONDS)
 def loader = QuPathGUI.getExtensionCatalogManager().getExtensionClassLoader()
 Thread.currentThread().contextClassLoader = loader
 ImageServerProvider.setServiceLoader(ServiceLoader.load(qupath.lib.images.servers.ImageServerBuilder, loader))
-def language = new DefaultScriptLanguage(new ScriptEngineManager(loader).getEngineByName('groovy').factory)
+def language = GroovyLanguage.getInstance()
 
 def parameters = [
     'StarDist parameters': [:],
@@ -118,7 +117,7 @@ def annotation = { image, roi, label = null ->
 }
 def addImage = { project, File file, boolean fluorescence ->
     assert file.isFile(): file
-    def server = ImageServerProvider.buildServer(file.toURI(), BufferedImage.class)
+    def server = ImageServerProvider.buildServer(file.toURI().toString(), BufferedImage.class)
     def entry = project.addImage(server.builder)
     def image = new ImageData(server, fluorescence ? ImageData.ImageType.FLUORESCENCE : ImageData.ImageType.OTHER)
     entry.saveImageData(image)
