@@ -1,8 +1,9 @@
 import java.awt.image.BufferedImage
 import java.util.concurrent.Callable
+import java.util.concurrent.Executors
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
-import javafx.animation.AnimationTimer
+import java.util.concurrent.atomic.AtomicBoolean
 import javafx.application.Platform
 import javafx.scene.control.Button
 import javafx.scene.control.ButtonType
@@ -48,6 +49,7 @@ def startup = new FutureTask({
     Thread.currentThread().uncaughtExceptionHandler = { thread, error -> asyncErrors.add(error.toString()) }
     Platform.setImplicitExit(false)
     def gui = QuPathGUI.createInstance(new Stage())
+    gui.stage.show()
     return gui
 } as Callable)
 Platform.startup(startup)
@@ -68,31 +70,38 @@ def parameters = [
     'Run Custom Cellpose Model': [:]
 ]
 def dialogs = Collections.synchronizedList([])
-def timer = new AnimationTimer() {
-    @Override
-    void handle(long now) {
-        Window.windows.toList().findAll { it.showing && it instanceof Stage }.each { stage ->
-            def pane = stage.scene?.root
-            if (!(pane instanceof DialogPane))
-                return
-            dialogs << stage.title
-            parameters.get(stage.title, [:]).each { key, value ->
-                def field = pane.lookup('#' + key)
-                if (field instanceof TextField)
-                    field.text = value
-                else if (field instanceof ComboBox) {
-                    def item = field.items.find { it.toString() == value }
-                    if (item != null)
-                        field.selectionModel.select(item)
+def timer = Executors.newSingleThreadScheduledExecutor()
+def scanQueued = new AtomicBoolean()
+timer.scheduleWithFixedDelay({
+    if (!scanQueued.compareAndSet(false, true))
+        return
+    Platform.runLater {
+        try {
+            Window.windows.toList().findAll { it.showing && it instanceof Stage }.each { stage ->
+                def pane = stage.scene?.root
+                if (!(pane instanceof DialogPane))
+                    return
+                dialogs << stage.title
+                println "LESSON_DIALOG\t${stage.title}"
+                parameters.get(stage.title, [:]).each { key, value ->
+                    def field = pane.lookup('#' + key)
+                    if (field instanceof TextField)
+                        field.text = value
+                    else if (field instanceof ComboBox) {
+                        def item = field.items.find { it.toString() == value }
+                        if (item != null)
+                            field.selectionModel.select(item)
+                    }
                 }
+                def type = pane.buttonTypes.find { it == ButtonType.OK || it == ButtonType.YES } ?: pane.buttonTypes.find()
+                if (type != null)
+                    (pane.lookupButton(type) as Button).fire()
             }
-            def type = pane.buttonTypes.find { it == ButtonType.OK || it == ButtonType.YES } ?: pane.buttonTypes.find()
-            if (type != null)
-                (pane.lookupButton(type) as Button).fire()
+        } finally {
+            scanQueued.set(false)
         }
     }
-}
-onFx { timer.start() }
+} as Runnable, 150, 150, TimeUnit.MILLISECONDS)
 
 def cases = [
     'Day1/1) basic_annotations': 'resources/skin.ome.tif',
@@ -167,6 +176,16 @@ try {
             def input = image
             def output = new StringWriter()
             def errors = new StringWriter()
+            println "LESSON_START\t${name}"
+            def watched = Thread.currentThread()
+            def watchdog = timer.schedule({
+                println "LESSON_WAIT\t${name}"
+                Thread.getAllStackTraces().findAll { thread, stack ->
+                    thread == watched || thread.name == 'JavaFX Application Thread'
+                }.each { thread, stack ->
+                    println "  ${thread.name}: ${thread.state}\n    ${stack.take(26).join('\n    ')}"
+                }
+            } as Runnable, 55, TimeUnit.SECONDS)
             try {
                 if (script.name.contains('assignment3')) {
                     def existing = project.imageList.find { it.imageName == 'CellsNuclei.ome.tif' }
@@ -228,6 +247,7 @@ try {
                 failure.printStackTrace()
                 results << "FAIL\t${name}\t${failure.toString().replaceAll(/\s+/, ' ').take(300)}"
             } finally {
+                watchdog.cancel(false)
                 println output.toString()
                 if (errors.toString())
                     println errors.toString()
@@ -243,7 +263,7 @@ try {
     }
     (all - casesRun).sort().each { results << "NOT_RUN\t${it}" }
     new File(workspace, 'lesson-results.tsv').setText("status\tscript\tdetail\n" + results.join('\n') + '\n', 'UTF-8')
-    onFx { timer.stop() }
+    timer.shutdownNow()
     Platform.exit()
 }
 assert results && results.every { it.startsWith("PASS\t") }: results.findAll { !it.startsWith("PASS\t") }

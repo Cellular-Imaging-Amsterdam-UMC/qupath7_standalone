@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Cellular-Imaging-Amsterdam-UMC/qp-lessons
-          ref: fa3c501741fbe17eb457c55e52dae81470e2f919
+          ref: 9d8a1a24ef42d9ac33b59816d94cfd93d659310d
           path: qp-lessons
           persist-credentials: false
       - name: Install official QuPath and the Spotiflow test model
@@ -47,6 +47,7 @@ jobs:
           where.exe conda
           cmd /d /c PythonEnvs\install.cmd /cpu
       - name: Run the lessons with JavaFX and CPU backends
+        timeout-minutes: 10
         shell: pwsh
         run: |
           tools/Test-LessonScripts.ps1 -LessonsPath qp-lessons -ResultsPath "$env:RUNNER_TEMP/lesson-results" -SoftwareRendering
