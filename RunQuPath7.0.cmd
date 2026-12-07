@@ -13,6 +13,13 @@ set INSTANSEG_LOCAL_MODELS_PATH=%QUPATH_BASE%\instanseg_models
 set SPOTIFLOW_LOCAL_MODELS_PATH=%QUPATH_BASE%\spotiflow_models
 set SPOTIFLOW_CACHE_DIR=%SPOTIFLOW_LOCAL_MODELS_PATH%
 
+if exist "%QUPATH_BASE%\PythonEnvs\qupathenv\.cpu-only" (
+  set "CUDA_VISIBLE_DEVICES=-1"
+  set "PYTORCH_FLAVOR=cpu"
+  set "DJL_CACHE_DIR=%QUPATH_BASE%\.engine-cache"
+  set "PYTHONNOUSERSITE=1"
+)
+
 set "PORTABLE_CLI_HELPER=%QUPATH_BASE%\tools\EnsurePortableCLIs.cmd"
 if exist "%PORTABLE_CLI_HELPER%" (
   call "%PORTABLE_CLI_HELPER%" "%QUPATH_BASE%\PythonEnvs\qupathenv"

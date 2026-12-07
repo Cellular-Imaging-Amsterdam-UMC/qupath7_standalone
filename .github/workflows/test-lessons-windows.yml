@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Cellular-Imaging-Amsterdam-UMC/qp-lessons
-          ref: c6197570fe71498ec6d4615f87aeb72d810a23aa
+          ref: fa3c501741fbe17eb457c55e52dae81470e2f919
           path: qp-lessons
           persist-credentials: false
       - name: Install official QuPath and the Spotiflow test model

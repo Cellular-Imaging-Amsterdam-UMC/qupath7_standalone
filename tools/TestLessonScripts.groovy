@@ -248,3 +248,5 @@ try {
 }
 assert results && results.every { it.startsWith("PASS\t") }: results.findAll { !it.startsWith("PASS\t") }
 println "LESSON_SCRIPTS_OK ${results.size()}"
+// The ImageJ results windows opened during training can keep AWT alive.
+System.exit(0)

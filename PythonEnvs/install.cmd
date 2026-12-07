@@ -118,6 +118,17 @@ echo [INFO] Verifying key imports...
 "%PYTHON_EXE%" -c "import torch, cellpose, spotiflow, ci_deconvolve; print('torch:', torch.__version__); print('cuda available:', torch.cuda.is_available()); print('cuda version:', getattr(torch.version, 'cuda', None)); print('cellpose/spotiflow/ci_deconvolve imports: ok')"
 if errorlevel 1 exit /b 1
 
+if /I "%INSTALL_MODE%"=="cpu" (
+  "%PYTHON_EXE%" -c "from importlib.metadata import distributions; import torch; assert torch.version.cuda is None; assert not any(d.metadata['Name'].lower().startswith('nvidia-') for d in distributions())"
+  if errorlevel 1 (
+    echo [ERROR] The environment contains CUDA packages. Create a fresh CPU environment.
+    exit /b 1
+  )
+  > "%ENV_DIR%\.cpu-only" echo cpu
+) else if exist "%ENV_DIR%\.cpu-only" (
+  del /q "%ENV_DIR%\.cpu-only"
+)
+
 echo.
 echo [PASS] QuPath Python environment is ready:
 echo        "%ENV_DIR%"

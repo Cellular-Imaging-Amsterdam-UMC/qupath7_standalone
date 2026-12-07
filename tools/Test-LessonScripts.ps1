@@ -32,7 +32,16 @@ $profile = "-Dqupath.prefs.name=io.github.qupath/lesson-diagnostics-$([guid]::Ne
 $options = @('-q', $profile)
 if ($SoftwareRendering) { $options += '-Dprism.order=sw' }
 $log = "$env:QUPATH_LESSON_WORK/lesson-console.log"
-& $qupath @options script "$PSScriptRoot/TestLessonScripts.groovy" 2>&1 | Tee-Object -FilePath $log
+$bootstrap = @'
+def prefs = qupath.lib.gui.prefs.PathPrefs.getUserPreferences()
+prefs.put('userPath', new File(System.getenv('QUPATH_BASE'), 'QuPathExtensions').absolutePath)
+prefs.flush()
+println 'LESSON_PREFS_OK'
+'@
+$bootstrapOutput = & $qupath @options script -c $bootstrap 2>&1
+$bootstrapOutput | Set-Content -LiteralPath $log
+if ($LASTEXITCODE -ne 0 -or !($bootstrapOutput -match '^LESSON_PREFS_OK$')) { throw "Lesson preference setup failed. See $log" }
+& $qupath @options script "$PSScriptRoot/TestLessonScripts.groovy" 2>&1 | Tee-Object -Append -FilePath $log
 if ($LASTEXITCODE -ne 0 -or !(Select-String -Quiet -LiteralPath $log -Pattern '^LESSON_SCRIPTS_OK \d+$')) {
     throw "Lesson tests failed. See $log"
 }

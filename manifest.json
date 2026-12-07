@@ -1048,8 +1048,8 @@
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/catalogs/QuPath-BIOP catalog/QuPath ABBA extension/v0.5.0/main-jar/qupath-extension-abba-0.5.0.jar",
-                                        "bytes":  43148,
-                                        "sha256":  "0e27fc8486bfb20b917c787c4bd5d8463aefd4f3ec0bf5bb160436af7a53b1d3"
+                                        "bytes":  44556,
+                                        "sha256":  "81635a08d66f3564e19bd048b7b15121539e4c74e3e7e42837ea595642e52709"
                                     },
                                     {
                                         "path":  "QuPathExtensions/extensions/catalogs/QuPath-BIOP catalog/QuPath Warpy extension/v0.5.0/main-jar/qupath-extension-warpy-0.5.0.jar",

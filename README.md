@@ -57,7 +57,7 @@ Notes
 - CPU-only package requirements live in `PythonEnvs\requirements-cpu.txt`.
 - The Python requirements specify `ci-deconvolve>=3.1.0` for [CI-Deconvolve 0.4.0](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-extension-cideconvolve/releases/tag/v0.4.0).
 - `PythonEnvs\install.cmd` defaults to CUDA mode, equivalent to `PythonEnvs\install.cmd /cuda`.
-- On a non-NVIDIA machine, use `PythonEnvs\install.cmd /cpu`.
+- For a CPU-only installation, run `PythonEnvs\install.cmd /cpu` in a fresh environment. The launcher then uses CPU backends for both Python and DJL.
 - The provided prefs file (`QuPathPrefs/QuPathPlus.xml`) expects the Python executable at `PythonEnvs\qupathenv\python.exe` relative to this folder.
 
 Optional: NVIDIA GPU acceleration (Windows)
