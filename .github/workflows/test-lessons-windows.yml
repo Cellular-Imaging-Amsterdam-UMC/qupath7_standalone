@@ -1,0 +1,63 @@
+name: Test QuPath lessons on Windows
+
+on:
+  push:
+    branches: [test/windows-cpu-lessons]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Cellular-Imaging-Amsterdam-UMC/qp-lessons
+          ref: c6197570fe71498ec6d4615f87aeb72d810a23aa
+          path: qp-lessons
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install official QuPath and the Spotiflow test model
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $qupathZip = Join-Path $env:RUNNER_TEMP 'QuPath-v0.7.0-Windows.zip'
+          curl.exe -fsSL --retry 3 'https://github.com/qupath/qupath/releases/download/v0.7.0/QuPath-v0.7.0-Windows.zip' -o $qupathZip
+          if ((Get-FileHash $qupathZip).Hash -ne '5839743281d11eca1ac55c87ddcf92c89a30cba7ba2060f162036b0514b1e30c') { throw 'QuPath checksum mismatch' }
+          New-Item -ItemType Directory 'QuPath-v0.7.0-Windows' | Out-Null
+          tar -xf $qupathZip -C 'QuPath-v0.7.0-Windows'
+
+          $models = (New-Item -ItemType Directory 'spotiflow_models/models' -Force).FullName
+          $modelZip = Join-Path $models 'general.zip'
+          curl.exe -fsSL --retry 3 'https://github.com/weigertlab/spotiflow-models/releases/download/0.6.0/general.zip' -o $modelZip
+          if ((Get-FileHash $modelZip).Hash -ne '1da93a8282fedab697dbb9f5c24f623e452063b296ffaad9becd0afdc7bd2797') { throw 'Spotiflow model checksum mismatch' }
+          New-Item -ItemType Directory (Join-Path $models 'general') | Out-Null
+          tar -xf $modelZip -C (Join-Path $models 'general')
+      - name: Build the CPU-only Python environment
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install uv
+          cmd /d /c PythonEnvs\install.cmd /cpu
+      - name: Run the lessons with JavaFX and CPU backends
+        shell: pwsh
+        run: |
+          tools/Test-LessonScripts.ps1 -LessonsPath qp-lessons -ResultsPath "$env:RUNNER_TEMP/lesson-results" -SoftwareRendering
+      - name: Upload lesson test logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-cpu-lesson-results
+          path: |
+            ${{ runner.temp }}/lesson-results/lesson-console.log
+            ${{ runner.temp }}/lesson-results/lesson-results.tsv
+          if-no-files-found: warn
