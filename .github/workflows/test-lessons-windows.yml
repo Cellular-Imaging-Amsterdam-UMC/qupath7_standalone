@@ -37,8 +37,10 @@ jobs:
           $modelZip = Join-Path $models 'general.zip'
           curl.exe -fsSL --retry 3 'https://github.com/weigertlab/spotiflow-models/releases/download/0.6.0/general.zip' -o $modelZip
           if ((Get-FileHash $modelZip).Hash -ne '1da93a8282fedab697dbb9f5c24f623e452063b296ffaad9becd0afdc7bd2797') { throw 'Spotiflow model checksum mismatch' }
-          New-Item -ItemType Directory (Join-Path $models 'general') | Out-Null
-          tar -xf $modelZip -C (Join-Path $models 'general')
+          tar -xf $modelZip -C $models
+          if (!(Test-Path -LiteralPath (Join-Path $models 'general/config.yaml') -PathType Leaf)) {
+            throw 'The Spotiflow archive did not provide general/config.yaml'
+          }
       - name: Build the CPU-only Python environment
         shell: pwsh
         run: |
