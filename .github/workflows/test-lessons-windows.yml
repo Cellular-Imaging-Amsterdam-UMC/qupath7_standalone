@@ -62,3 +62,4 @@ jobs:
             ${{ runner.temp }}/lesson-results/lesson-console.log
             ${{ runner.temp }}/lesson-results/lesson-results.tsv
           if-no-files-found: warn
+          retention-days: 7
